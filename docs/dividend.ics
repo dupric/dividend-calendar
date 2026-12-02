@@ -2,4 +2,33 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//Dividend Calendar//EN
 CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:NVDA-2026-12-02-ex@dividend-calendar
+DTSTAMP:20261202T202130Z
+DTSTART;VALUE=DATE:20261202
+SUMMARY:NVDA: ex-dividend
+DESCRIPTION:Shares: 1.9895\\; dividend/share: 0.250000\\; estimated gross: 0.50 USD. Source: FMP. Verify with broker.
+END:VEVENT
+BEGIN:VEVENT
+UID:NVDA-2026-12-23-pay@dividend-calendar
+DTSTAMP:20261202T202130Z
+DTSTART;VALUE=DATE:20261223
+SUMMARY:NVDA: expected dividend payment
+DESCRIPTION:Shares: 1.9895\\; dividend/share: 0.250000\\; estimated gross: 0.50 USD. Payment date may change\\; verify with broker.
+END:VEVENT
+BEGIN:VEVENT
+UID:KO-2026-12-15-pay@dividend-calendar
+DTSTAMP:20261202T202130Z
+DTSTART;VALUE=DATE:20261215
+SUMMARY:KO: expected dividend payment
+DESCRIPTION:Shares: 1.0055\\; dividend/share: 0.530000\\; estimated gross: 0.53 USD. Payment date may change\\; verify with broker.
+END:VEVENT
+BEGIN:VEVENT
+UID:PFE-2026-12-07-pay@dividend-calendar
+DTSTAMP:20261202T202131Z
+DTSTART;VALUE=DATE:20261207
+SUMMARY:PFE: expected dividend payment
+DESCRIPTION:Shares: 3\\; dividend/share: 0.430000\\; estimated gross: 1.29 USD. Payment date may change\\; verify with broker.
+END:VEVENT
 END:VCALENDAR
