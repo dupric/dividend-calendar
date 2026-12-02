@@ -5,100 +5,100 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:NVDA-2026-12-02-ex@dividend-calendar
-DTSTAMP:20261202T224810Z
+DTSTAMP:20261202T225830Z
 DTSTART;VALUE=DATE:20261202
 SUMMARY:NVDA: ex-dividend
 DESCRIPTION:Shares: 1.9895\; dividend/share: 0.250000\; estimated gross: 0.50 USD. Source: FMP.
 END:VEVENT
 BEGIN:VEVENT
 UID:NVDA-2026-12-23-pay@dividend-calendar
-DTSTAMP:20261202T224810Z
+DTSTAMP:20261202T225830Z
 DTSTART;VALUE=DATE:20261223
 SUMMARY:NVDA: expected dividend payment
-DESCRIPTION:Shares: 1.9895\; dividend/share: 0.250000\; estimated gross: 0.50 USD. Payment date may change\; verify with broker.
+DESCRIPTION:Shares: 1.9895\; dividend/share: 0.250000\; estimated gross: 0.50 USD. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:KO-2026-12-15-pay@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225830Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:KO: expected dividend payment
-DESCRIPTION:Shares: 1.0055\; dividend/share: 0.530000\; estimated gross: 0.53 USD. Payment date may change\; verify with broker.
+DESCRIPTION:Shares: 1.0055\; dividend/share: 0.530000\; estimated gross: 0.53 USD. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2026-12-08-ex@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20261208
 SUMMARY:MAIN: ex-dividend
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.265\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.265\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2026-12-15-pay@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:MAIN: expected dividend payment
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.265\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.265\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2026-12-18-ex@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20261218
 SUMMARY:MAIN: ex-dividend
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.300\; estimated gross: 0.31 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.300\; estimated gross: 0.31 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2026-12-28-pay@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20261228
 SUMMARY:MAIN: expected dividend payment
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.300\; estimated gross: 0.31 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.300\; estimated gross: 0.31 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2027-01-08-ex@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20270108
 SUMMARY:MAIN: ex-dividend
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2027-01-15-pay@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:MAIN: expected dividend payment
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2027-02-05-ex@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20270205
 SUMMARY:MAIN: ex-dividend
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2027-02-12-pay@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20270212
 SUMMARY:MAIN: expected dividend payment
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2027-03-08-ex@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20270308
 SUMMARY:MAIN: ex-dividend
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:MAIN-2027-03-15-pay@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20270315
 SUMMARY:MAIN: expected dividend payment
-DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Source: manually entered\; verify with Main Street Capital.
+DESCRIPTION:Shares: 1.0176\; dividend/share: 0.270\; estimated gross: 0.27 USD. Manual data\; verify with Main Street Capital.
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE-2026-12-07-pay@dividend-calendar
-DTSTAMP:20261202T224811Z
+DTSTAMP:20261202T225831Z
 DTSTART;VALUE=DATE:20261207
 SUMMARY:PFE: expected dividend payment
-DESCRIPTION:Shares: 3\; dividend/share: 0.430000\; estimated gross: 1.29 USD. Payment date may change\; verify with broker.
+DESCRIPTION:Shares: 3\; dividend/share: 0.430000\; estimated gross: 1.29 USD. Verify payment date with broker.
 END:VEVENT
 END:VCALENDAR
