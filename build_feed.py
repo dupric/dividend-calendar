@@ -91,6 +91,7 @@ for ticker, shares in holdings.items():
 
         if not isinstance(rows, list):
             raise ValueError("Unexpected API response")
+
 print(f"CHECK TICKER: {ticker} - FMP records: {len(rows)}")
         for row in rows:
             ex_date = row.get("date")
