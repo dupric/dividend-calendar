@@ -53,8 +53,37 @@ for ticker, shares in holdings.items():
                     add_event(f'{ticker}-{pay_date}-pay@dividend-calendar', d,
                         f'{ticker}: expected dividend payment',
                         f'Shares: {shares}; dividend/share: {amount:.6f}; estimated gross: {gross:.2f} {cfg.get("currency", "USD")}. Payment date may change; verify with broker.')
-    except Exception as exc:
-        errors.append(f'{ticker}: {exc}')
+        
+
+        if ticker == 'MAIN':
+            manual_dividends = [
+                ('2026-12-08', '2026-12-15', 0.265),
+                ('2026-12-18', '2026-12-28', 0.300),
+                ('2027-01-08', '2027-01-15', 0.270),
+                ('2027-02-05', '2027-02-12', 0.270),
+                ('2027-03-08', '2027-03-15', 0.270),
+            ]
+
+            for ex_date, pay_date, amount in manual_dividends:
+                ex_day = date.fromisoformat(ex_date)
+                pay_day = date.fromisoformat(pay_date)
+                gross = shares * amount
+
+                if start <= ex_day <= end:
+                    add_event(
+                        f'MAIN-{ex_date}-ex@dividend-calendar',
+                        ex_day,
+                        'MAIN: ex-dividend',
+                        f'Shares: {shares}; dividend/share: {amount:.3f}; estimated gross: {gross:.2f} USD. Source: Main Street Capital.'
+                    )
+
+                if start <= pay_day <= end:
+                    add_event(
+                        f'MAIN-{pay_date}-pay@dividend-calendar',
+                        pay_day,
+                        'MAIN: expected dividend payment',
+                        f'Shares: {shares}; dividend/share: {amount:.3f}; estimated gross: {gross:.2f} USD. Source: Main Street Capital.'
+                    )
 
 if not all_events:
     raise SystemExit('No dividend events returned; refusing to overwrite calendar. Errors: ' + '; '.join(errors))
