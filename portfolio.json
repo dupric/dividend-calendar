@@ -1,0 +1,11 @@
+{
+  "currency": "USD",
+  "include_watchlist": true,
+  "holdings": {
+    "QQQI": 1.0322, "SPYI": 1.0272, "SCHD": 1.0073, "NVDA": 1.9895,
+    "VZ": 10.1421, "KO": 1.0055, "O": 17.722, "NOK": 45.1084,
+    "MAIN": 1.0176, "PFE": 3, "AGNC": 1.0254, "TELFY": 5,
+    "PK": 0.5, "ADAM": 9.3441, "ROL": 4.4729, "VICI": 46.3255
+  },
+  "watchlist": ["JEPQ", "JEPI", "ENB", "NNN", "DOC"]
+}
