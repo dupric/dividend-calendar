@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T21:03:09.054985+00:00",
+  "checked_at": "2026-12-03T21:05:14.833707+00:00",
   "near_52_week_low_threshold_percent": 5.0,
   "price_source": "Yahoo Finance",
   "currency_check": "Average-cost alerts require matching verified currencies; 52-week-low alerts use Yahoo data only",
@@ -13,14 +13,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 52.14,
-      "current_price": 53.380001068115234,
+      "current_price": 53.400001525878906,
       "year_low": 44.79999923706055,
       "year_high": 61.04999923706055,
-      "distance_from_year_low_percent": 19.15,
+      "distance_from_year_low_percent": 19.2,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": 1.24,
-      "difference_percent": 2.38,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": 1.26,
+      "difference_percent": 2.42,
       "status": "ok"
     },
     {
@@ -29,14 +29,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 229.13,
-      "current_price": 204.4199981689453,
+      "current_price": 204.32000732421875,
       "year_low": 164.0,
       "year_high": 218.38999938964844,
-      "distance_from_year_low_percent": 24.65,
+      "distance_from_year_low_percent": 24.59,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": -24.71,
-      "difference_percent": -10.78,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": -24.81,
+      "difference_percent": -10.83,
       "status": "ok"
     },
     {
@@ -45,14 +45,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 62.0,
-      "current_price": 55.54999923706055,
+      "current_price": 55.529998779296875,
       "year_low": 45.0,
       "year_high": 60.9900016784668,
-      "distance_from_year_low_percent": 23.44,
+      "distance_from_year_low_percent": 23.4,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": -6.45,
-      "difference_percent": -10.4,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": -6.47,
+      "difference_percent": -10.44,
       "status": "ok"
     },
     {
@@ -61,14 +61,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 89.76,
-      "current_price": 75.01000213623047,
+      "current_price": 75.04000091552734,
       "year_low": 53.029998779296875,
       "year_high": 75.58999633789062,
-      "distance_from_year_low_percent": 41.45,
+      "distance_from_year_low_percent": 41.5,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": -14.75,
-      "difference_percent": -16.43,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": -14.72,
+      "difference_percent": -16.4,
       "status": "ok"
     },
     {
@@ -82,7 +82,7 @@
       "year_high": 5.349999904632568,
       "distance_from_year_low_percent": 55.62,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -1.26,
       "difference_percent": -19.33,
       "status": "ok"
@@ -93,14 +93,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 38.2,
-      "current_price": 38.650001525878906,
+      "current_price": 38.619998931884766,
       "year_low": 33.68000030517578,
       "year_high": 41.209999084472656,
-      "distance_from_year_low_percent": 14.76,
+      "distance_from_year_low_percent": 14.67,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": 0.45,
-      "difference_percent": 1.18,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": 0.42,
+      "difference_percent": 1.1,
       "status": "ok"
     },
     {
@@ -109,14 +109,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 282.44,
-      "current_price": 253.4600067138672,
+      "current_price": 253.55999755859375,
       "year_low": 177.0,
       "year_high": 254.49000549316406,
-      "distance_from_year_low_percent": 43.2,
+      "distance_from_year_low_percent": 43.25,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": -28.98,
-      "difference_percent": -10.26,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": -28.88,
+      "difference_percent": -10.23,
       "status": "ok"
     },
     {
@@ -125,14 +125,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 14.38,
-      "current_price": 16.459999084472656,
+      "current_price": 16.440000534057617,
       "year_low": 13.350000381469727,
       "year_high": 17.149999618530273,
-      "distance_from_year_low_percent": 23.3,
+      "distance_from_year_low_percent": 23.15,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": 2.08,
-      "difference_percent": 14.46,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": 2.06,
+      "difference_percent": 14.33,
       "status": "ok"
     },
     {
@@ -141,14 +141,14 @@
       "currency": "MXN",
       "yahoo_currency": "MXN",
       "average_cost": 28.61,
-      "current_price": 28.829999923706055,
+      "current_price": 28.8799991607666,
       "year_low": 24.829999923706055,
       "year_high": 32.13999938964844,
-      "distance_from_year_low_percent": 16.11,
+      "distance_from_year_low_percent": 16.31,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
-      "difference": 0.22,
-      "difference_percent": 0.77,
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
+      "difference": 0.27,
+      "difference_percent": 0.94,
       "status": "ok"
     },
     {
@@ -162,7 +162,7 @@
       "year_high": 62.34000015258789,
       "distance_from_year_low_percent": 0.39,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -15.765,
       "difference_percent": -29.75,
       "status": "ok"
@@ -178,7 +178,7 @@
       "year_high": 8.37399959564209,
       "distance_from_year_low_percent": 38.1,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -0.064,
       "difference_percent": -0.8,
       "status": "ok"
@@ -194,7 +194,7 @@
       "year_high": 57.83000183105469,
       "distance_from_year_low_percent": 21.91,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -2.07,
       "difference_percent": -3.53,
       "status": "ok"
@@ -210,7 +210,7 @@
       "year_high": 49.334999084472656,
       "distance_from_year_low_percent": 53.2,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 11.9911,
       "difference_percent": 36.03,
       "status": "ok"
@@ -226,7 +226,7 @@
       "year_high": 13.119999885559082,
       "distance_from_year_low_percent": 21.35,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -1.1107,
       "difference_percent": -9.29,
       "status": "ok"
@@ -242,7 +242,7 @@
       "year_high": 4.9079999923706055,
       "distance_from_year_low_percent": 16.88,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -0.352,
       "difference_percent": -7.43,
       "status": "ok"
@@ -258,7 +258,7 @@
       "year_high": 10.3100004196167,
       "distance_from_year_low_percent": 15.11,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -0.445,
       "difference_percent": -4.31,
       "status": "ok"
@@ -274,7 +274,7 @@
       "year_high": 26.18000030517578,
       "distance_from_year_low_percent": 7.28,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -0.9,
       "difference_percent": -4.33,
       "status": "ok"
@@ -290,7 +290,7 @@
       "year_high": 29.5,
       "distance_from_year_low_percent": 10.95,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 0.4,
       "difference_percent": 1.51,
       "status": "ok"
@@ -306,7 +306,7 @@
       "year_high": 312.29998779296875,
       "distance_from_year_low_percent": 10.39,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 18.1143,
       "difference_percent": 8.24,
       "status": "ok"
@@ -322,7 +322,7 @@
       "year_high": 86.69999694824219,
       "distance_from_year_low_percent": 17.18,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 1.7917,
       "difference_percent": 3.25,
       "status": "ok"
@@ -338,7 +338,7 @@
       "year_high": 181.3000030517578,
       "distance_from_year_low_percent": 17.67,
       "quote_timestamp": "2026-12-02T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 166.9195,
       "difference_percent": 18957.35,
       "status": "ok"
@@ -354,7 +354,7 @@
       "year_high": 17.450000762939453,
       "distance_from_year_low_percent": 36.12,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 0.535,
       "difference_percent": 6.95,
       "status": "ok"
@@ -370,7 +370,7 @@
       "year_high": 57.84000015258789,
       "distance_from_year_low_percent": 10.57,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -4.24,
       "difference_percent": -7.8,
       "status": "ok"
@@ -386,7 +386,7 @@
       "year_high": 100.55999755859375,
       "distance_from_year_low_percent": 40.97,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 28.11,
       "difference_percent": 42.13,
       "status": "ok"
@@ -402,7 +402,7 @@
       "year_high": 17.139999389648438,
       "distance_from_year_low_percent": 66.32,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 0.355,
       "difference_percent": 2.15,
       "status": "ok"
@@ -418,7 +418,7 @@
       "year_high": 54.470001220703125,
       "distance_from_year_low_percent": 7.54,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -1.515,
       "difference_percent": -2.88,
       "status": "ok"
@@ -434,7 +434,7 @@
       "year_high": 12.1899995803833,
       "distance_from_year_low_percent": 3.59,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -2.205,
       "difference_percent": -21.75,
       "status": "ok"
@@ -450,7 +450,7 @@
       "year_high": 36.380001068115234,
       "distance_from_year_low_percent": 30.76,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 3.92,
       "difference_percent": 12.38,
       "status": "ok"
@@ -466,7 +466,7 @@
       "year_high": 65.2300033569336,
       "distance_from_year_low_percent": 19.15,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 2.765,
       "difference_percent": 4.98,
       "status": "ok"
@@ -482,7 +482,7 @@
       "year_high": 4.840000152587891,
       "distance_from_year_low_percent": 5.28,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -0.92,
       "difference_percent": -20.4,
       "status": "ok"
@@ -498,7 +498,7 @@
       "year_high": 243.3699951171875,
       "distance_from_year_low_percent": 20.94,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -8.26,
       "difference_percent": -5.2,
       "status": "ok"
@@ -514,7 +514,7 @@
       "year_high": 10.359999656677246,
       "distance_from_year_low_percent": 5.22,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -4.97,
       "difference_percent": -50.66,
       "status": "ok"
@@ -530,7 +530,7 @@
       "year_high": 66.13999938964844,
       "distance_from_year_low_percent": 25.86,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -2.645,
       "difference_percent": -6.69,
       "status": "ok"
@@ -546,7 +546,7 @@
       "year_high": 31.440000534057617,
       "distance_from_year_low_percent": 19.83,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 3.665,
       "difference_percent": 14.87,
       "status": "ok"
@@ -562,7 +562,7 @@
       "year_high": 51.68000030517578,
       "distance_from_year_low_percent": 22.6,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 7.87,
       "difference_percent": 19.9,
       "status": "ok"
@@ -578,7 +578,7 @@
       "year_high": 67.94000244140625,
       "distance_from_year_low_percent": 12.14,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": 0.175,
       "difference_percent": 0.29,
       "status": "ok"
@@ -594,7 +594,7 @@
       "year_high": 30.485000610351562,
       "distance_from_year_low_percent": 8.99,
       "quote_timestamp": "2026-12-03T00:00:00",
-      "checked_at": "2026-12-03T21:03:09.054985+00:00",
+      "checked_at": "2026-12-03T21:05:14.833707+00:00",
       "difference": -2.98,
       "difference_percent": -10.87,
       "status": "ok"
@@ -605,28 +605,28 @@
       "ticker": "GFNORTEO.MX",
       "type": "below_average_cost",
       "date": "2026-12-03",
-      "price": 204.4199981689453,
+      "price": 204.32000732421875,
       "average_cost": 229.13,
       "currency": "MXN",
-      "difference_percent": -10.78
+      "difference_percent": -10.83
     },
     {
       "ticker": "BBAJIOO.MX",
       "type": "below_average_cost",
       "date": "2026-12-03",
-      "price": 55.54999923706055,
+      "price": 55.529998779296875,
       "average_cost": 62.0,
       "currency": "MXN",
-      "difference_percent": -10.4
+      "difference_percent": -10.44
     },
     {
       "ticker": "BIMBOA.MX",
       "type": "below_average_cost",
       "date": "2026-12-03",
-      "price": 75.01000213623047,
+      "price": 75.04000091552734,
       "average_cost": 89.76,
       "currency": "MXN",
-      "difference_percent": -16.43
+      "difference_percent": -16.4
     },
     {
       "ticker": "ARA.MX",
@@ -641,10 +641,10 @@
       "ticker": "FEMSAUBD.MX",
       "type": "below_average_cost",
       "date": "2026-12-03",
-      "price": 253.4600067138672,
+      "price": 253.55999755859375,
       "average_cost": 282.44,
       "currency": "MXN",
-      "difference_percent": -10.26
+      "difference_percent": -10.23
     },
     {
       "ticker": "MBG",
