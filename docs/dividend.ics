@@ -5,35 +5,35 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:NVDA-2026-12-23-pay@dividend-calendar
-DTSTAMP:20261203T041343Z
+DTSTAMP:20261203T050647Z
 DTSTART;VALUE=DATE:20261223
 SUMMARY:NVDA: expected dividend payment
 DESCRIPTION:Shares: 1.9895\; dividend/share: 0.250000\; estimated gross: 0.50 USD. Source: FMP. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:KO-2026-12-15-pay@dividend-calendar
-DTSTAMP:20261203T041344Z
+DTSTAMP:20261203T050647Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:KO: expected dividend payment
 DESCRIPTION:Shares: 1.0055\; dividend/share: 0.530000\; estimated gross: 0.53 USD. Source: FMP. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE-2026-12-07-pay@dividend-calendar
-DTSTAMP:20261203T041345Z
+DTSTAMP:20261203T050649Z
 DTSTART;VALUE=DATE:20261207
 SUMMARY:PFE: expected dividend payment
 DESCRIPTION:Shares: 3\; dividend/share: 0.430000\; estimated gross: 1.29 USD. Source: FMP. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:AGNC-2026-12-09-pay@dividend-calendar
-DTSTAMP:20261203T041346Z
+DTSTAMP:20261203T050649Z
 DTSTART;VALUE=DATE:20261209
 SUMMARY:AGNC: expected dividend payment
 DESCRIPTION:Shares: 1.0254\; dividend/share: 0.120000\; estimated gross: 0.12 USD. Source: Alpha Vantage. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:JEPQ-2026-12-03-pay@dividend-calendar
-DTSTAMP:20261203T041348Z
+DTSTAMP:20261203T050652Z
 DTSTART;VALUE=DATE:20261203
 SUMMARY:JEPQ: expected dividend payment
 DESCRIPTION:Shares: 0.0\; dividend/share: 0.640410\; estimated gross: 0.00 USD. Source: Alpha Vantage. Verify payment date with broker.
