@@ -41,54 +41,35 @@ DIVIDEND_FREQUENCIES = {
     "SU": 1, "MELE": 2, "9432": 2, "MBG": 1
 }
 
-# FMP-symbolen voor niet-Amerikaanse aandelen.
+# FMP-symbolen uitsluitend voor de dividend-API.
 FMP_SYMBOLS = {
-    "MBG": "MBG.DE",
-    "AGN": "AGN.AS",
-    "TDIV": "TDIV.AS",
-    "SHELL": "SHELL.AS",
-    "SAN": "SAN.MC",
-    "KPN": "KPN.AS",
-    "ENEL": "ENEL.MI",
-    "WDP": "WDP.BR",
-    "ECMPA": "ECMPA.AS",
-    "SU": "SU.PA",
-    "MELE": "MELE.BR",
-    "9432": "9432.T"
+    "MBG": "MBG.DE", "AGN": "AGN.AS", "TDIV": "TDIV.AS",
+    "SHELL": "SHELL.AS", "SAN": "SAN.MC", "KPN": "KPN.AS",
+    "ENEL": "ENEL.MI", "WDP": "WDP.BR", "ECMPA": "ECMPA.AS",
+    "SU": "SU.PA", "MELE": "MELE.BR", "9432": "9432.T"
 }
 
-
-# Afzonderlijke Yahoo Finance-symbolen; FMP-symbolen blijven hierboven staan.
+# Yahoo-symbolen staan los van FMP-symbolen.
+# Zowel tickers met als zonder .MX worden ondersteund.
 YAHOO_SYMBOLS = {
-    "MBG": "MBG.DE",
-    "AGN": "AGN.AS",
-    "TDIV": "TDIV.AS",
-    "SHELL": "SHELL.AS",
-    "SAN": "SAN.MC",
-    "KPN": "KPN.AS",
-    "ENEL": "ENEL.MI",
-    "WDP": "WDP.BR",
-    "ECMPA": "ECMPA.AS",
-    "SU": "SU.PA",
-    "MELE": "MELE.BR",
-    "9432": "9432.T",
-    "WALMEX.MX": "WALMEX.MX",
-    "GFNORTEO.MX": "GFNORTEO.MX",
-    "BBAJIOO.MX": "BBAJIOO.MX",
-    "BIMBOA.MX": "BIMBOA.MX",
-    "ARA.MX": "ARA.MX",
-    "BOLSAA.MX": "BOLSAA.MX",
-    "FEMSAUBD.MX": "FEMSAUBD.MX",
-    "FMTY14.MX": "FMTY14.MX",
-    "DANHOS13.MX": "DANHOS13.MX"
+    "MBG": "MBG.DE", "AGN": "AGN.AS", "TDIV": "TDIV.AS",
+    "SHELL": "SHELL.AS", "SAN": "SAN.MC", "KPN": "KPN.AS",
+    "ENEL": "ENEL.MI", "WDP": "WDP.BR", "ECMPA": "ECMPA.AS",
+    "SU": "SU.PA", "MELE": "MELE.BR", "9432": "9432.T",
+    "WALMEX": "WALMEX.MX", "WALMEX.MX": "WALMEX.MX",
+    "GFNORTEO": "GFNORTEO.MX", "GFNORTEO.MX": "GFNORTEO.MX",
+    "BBAJIOO": "BBAJIOO.MX", "BBAJIOO.MX": "BBAJIOO.MX",
+    "BIMBOA": "BIMBOA.MX", "BIMBOA.MX": "BIMBOA.MX",
+    "ARA": "ARA.MX", "ARA.MX": "ARA.MX",
+    "BOLSAA": "BOLSAA.MX", "BOLSAA.MX": "BOLSAA.MX",
+    "FEMSAUBD": "FEMSAUBD.MX", "FEMSAUBD.MX": "FEMSAUBD.MX",
+    "FMTY14": "FMTY14.MX", "FMTY14.MX": "FMTY14.MX",
+    "DANHOS13": "DANHOS13.MX", "DANHOS13.MX": "DANHOS13.MX"
 }
 
 CURRENCY_ALIASES = {
-    "US$": "USD",
-    "$": "USD",
-    "€": "EUR",
-    "¥": "JPY",
-    "MX$": "MXN"
+    "US$": "USD", "$": "USD", "€": "EUR",
+    "¥": "JPY", "MX$": "MXN"
 }
 
 
@@ -137,10 +118,7 @@ def future_date(value):
 
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(data, indent=2, ensure_ascii=False),
-        encoding="utf-8"
-    )
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def write_ics(path, lines):
@@ -150,13 +128,9 @@ def write_ics(path, lines):
 
 def make_calendar_header(name, product_id):
     return [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        f"PRODID:{product_id}",
-        "CALSCALE:GREGORIAN",
-        "METHOD:PUBLISH",
-        f"X-WR-CALNAME:{name}",
-        "X-WR-TIMEZONE:America/Mexico_City"
+        "BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:{product_id}",
+        "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        f"X-WR-CALNAME:{name}", "X-WR-TIMEZONE:America/Mexico_City"
     ]
 
 
@@ -164,14 +138,10 @@ def add_ics_event(lines, uid, event_date, summary, description, stamp):
     start = event_date.strftime("%Y%m%d")
     end = (event_date + timedelta(days=1)).strftime("%Y%m%d")
     lines.extend([
-        "BEGIN:VEVENT",
-        f"UID:{ics_escape(uid)}",
-        f"DTSTAMP:{stamp}",
-        f"DTSTART;VALUE=DATE:{start}",
-        f"DTEND;VALUE=DATE:{end}",
+        "BEGIN:VEVENT", f"UID:{ics_escape(uid)}", f"DTSTAMP:{stamp}",
+        f"DTSTART;VALUE=DATE:{start}", f"DTEND;VALUE=DATE:{end}",
         f"SUMMARY:{ics_escape(summary)}",
-        f"DESCRIPTION:{ics_escape(description)}",
-        "END:VEVENT"
+        f"DESCRIPTION:{ics_escape(description)}", "END:VEVENT"
     ])
 
 
@@ -187,7 +157,6 @@ counts = {"official": 0, "api": 0, "estimated": 0, "watchlist": 0}
 def add_event(ticker, shares, event_date, event_type, currency, source,
               dividend_per_share=None, status="estimated",
               watchlist_item=False, extra_description=None):
-
     if not future_date(event_date):
         return
 
@@ -197,46 +166,37 @@ def add_event(ticker, shares, event_date, event_type, currency, source,
     event_uids.add(uid)
 
     if watchlist_item:
-        status_text = "watchlist"
-        marker = "🔵 WATCHLIST"
+        status_text, marker = "watchlist", "🔵 WATCHLIST"
         counts["watchlist"] += 1
     elif str(status).lower() == "official":
-        status_text = "official"
-        marker = "🟢 OFFICIEEL"
+        status_text, marker = "official", "🟢 OFFICIEEL"
         counts["official"] += 1
     elif str(status).lower() == "api":
-        status_text = "api"
-        marker = "🔷 API-DATA"
+        status_text, marker = "api", "🔷 API-DATA"
         counts["api"] += 1
     else:
-        status_text = "estimated"
-        marker = "🟠 GESCHAT"
+        status_text, marker = "estimated", "🟠 GESCHAT"
         counts["estimated"] += 1
 
     dividend = safe_amount(dividend_per_share)
     shares = safe_amount(shares) or 0
-
     if dividend is not None and not watchlist_item:
         amount_text = f"{shares * dividend:.4f} {currency}"
         dividend_text = f"{dividend:.4f} {currency}"
     else:
-        amount_text = "Nog onbekend"
-        dividend_text = "Nog onbekend"
+        amount_text = dividend_text = "Nog onbekend"
 
     description = [
-        f"Status: {status_text}",
-        f"Aantal aandelen: {shares}",
+        f"Status: {status_text}", f"Aantal aandelen: {shares}",
         f"Dividend per aandeel: {dividend_text}",
         f"Verwacht bruto bedrag: {amount_text}",
-        f"Valuta: {currency}",
-        f"Bron: {source}"
+        f"Valuta: {currency}", f"Bron: {source}"
     ]
     if extra_description:
         description.extend(extra_description)
 
     events.append({
-        "uid": uid,
-        "date": event_date,
+        "uid": uid, "date": event_date,
         "summary": f"{marker} | {ticker}: {event_type}",
         "description": "\n".join(description)
     })
@@ -245,14 +205,12 @@ def add_event(ticker, shares, event_date, event_type, currency, source,
 def get_fmp_dividend_events(ticker, shares, watchlist_item=False):
     if not FMP_API_KEY:
         return False
-
     api_symbol = FMP_SYMBOLS.get(ticker, ticker)
     print(f"FMP DIVIDEND: {ticker} ({api_symbol})")
     try:
         response = requests.get(
             "https://financialmodelingprep.com/stable/dividends",
-            params={"symbol": api_symbol, "apikey": FMP_API_KEY},
-            timeout=TIMEOUT
+            params={"symbol": api_symbol, "apikey": FMP_API_KEY}, timeout=TIMEOUT
         )
         response.raise_for_status()
         rows = response.json()
@@ -263,15 +221,13 @@ def get_fmp_dividend_events(ticker, shares, watchlist_item=False):
         currency = "JPY" if ticker == "9432" else (
             "EUR" if ticker in REGIONAL_TICKERS else "USD"
         )
-
         for row in rows:
             ex_date = safe_date(row.get("date"))
             pay_date = safe_date(row.get("paymentDate"))
             amount = safe_amount(row.get("dividend"))
-
             if future_date(ex_date):
-                add_event(ticker, shares, ex_date, "ex-dividend date",
-                          currency, "Financial Modeling Prep", amount, "api",
+                add_event(ticker, shares, ex_date, "ex-dividend date", currency,
+                          "Financial Modeling Prep", amount, "api",
                           watchlist_item=watchlist_item)
                 found = True
             if future_date(pay_date):
@@ -288,16 +244,11 @@ def get_fmp_dividend_events(ticker, shares, watchlist_item=False):
 def get_alpha_vantage_events(ticker, shares, watchlist_item=False):
     if not AV_API_KEY:
         return False
-
     print(f"ALPHA VANTAGE: {ticker}")
     try:
         response = requests.get(
             "https://www.alphavantage.co/query",
-            params={
-                "function": "DIVIDENDS",
-                "symbol": ticker,
-                "apikey": AV_API_KEY
-            },
+            params={"function": "DIVIDENDS", "symbol": ticker, "apikey": AV_API_KEY},
             timeout=TIMEOUT
         )
         response.raise_for_status()
@@ -311,10 +262,9 @@ def get_alpha_vantage_events(ticker, shares, watchlist_item=False):
             ex_date = safe_date(row.get("exDate"))
             pay_date = safe_date(row.get("paymentDate"))
             amount = safe_amount(row.get("amount"))
-
             if future_date(ex_date):
-                add_event(ticker, shares, ex_date, "ex-dividend date",
-                          "USD", "Alpha Vantage", amount, "api",
+                add_event(ticker, shares, ex_date, "ex-dividend date", "USD",
+                          "Alpha Vantage", amount, "api",
                           watchlist_item=watchlist_item)
                 found = True
             if future_date(pay_date):
@@ -322,7 +272,6 @@ def get_alpha_vantage_events(ticker, shares, watchlist_item=False):
                           "USD", "Alpha Vantage", amount, "api",
                           watchlist_item=watchlist_item)
                 found = True
-
         time.sleep(1.2)
         return found
     except Exception as error:
@@ -335,13 +284,11 @@ def update_mbg_from_api():
     if not FMP_API_KEY:
         print("MBG: FMP API key ontbreekt; bestaande gegevens behouden.")
         return
-
     print("\nMBG: controleren op nieuwe dividendgegevens...")
     try:
         response = requests.get(
             "https://financialmodelingprep.com/stable/dividends",
-            params={"symbol": "MBG.DE", "apikey": FMP_API_KEY},
-            timeout=TIMEOUT
+            params={"symbol": "MBG.DE", "apikey": FMP_API_KEY}, timeout=TIMEOUT
         )
         response.raise_for_status()
         rows = response.json()
@@ -355,11 +302,9 @@ def update_mbg_from_api():
             amount = safe_amount(row.get("dividend"))
             if pay_date and pay_date >= TODAY and amount and amount > 0:
                 candidates.append({
-                    "payment_date": pay_date,
-                    "dividend": amount,
+                    "payment_date": pay_date, "dividend": amount,
                     "ex_date": row.get("date")
                 })
-
         if not candidates:
             print("MBG: geen toekomstige betaling gevonden; schatting behouden.")
             return
@@ -369,7 +314,6 @@ def update_mbg_from_api():
         if "MBG" not in data.get("holdings", {}):
             print("MBG: positie ontbreekt in european_dividends.json.")
             return
-
         mbg = data["holdings"]["MBG"]
         mbg["api_dividend_per_share"] = event["dividend"]
         mbg["next_dividend_date"] = event["payment_date"].isoformat()
@@ -387,13 +331,11 @@ def load_regional_dividends(path, default_currency):
     currency = data.get("currency", default_currency)
     source = data.get("source", str(path))
     region = data.get("region", str(path))
-
     print(f"\nREGIO: {region} | VALUTA: {currency}")
 
     for ticker, details in data.get("holdings", {}).items():
         if not isinstance(details, dict):
             continue
-
         shares = safe_amount(details.get("shares")) or 0
         next_date = safe_date(details.get("next_dividend_date"))
         if not next_date:
@@ -403,42 +345,28 @@ def load_regional_dividends(path, default_currency):
         frequency = DIVIDEND_FREQUENCIES.get(ticker, 1)
         annual = safe_amount(details.get("annual_dividend_per_share"))
         ttm = safe_amount(details.get("dividend_ttm_per_share"))
-
         api_amount = None
         if ticker == "MBG" and details.get("api_status") == "API":
             api_amount = safe_amount(details.get("api_dividend_per_share"))
-
-        if api_amount is not None:
-            per_share = api_amount
-        elif annual is not None:
-            per_share = annual / frequency
-        else:
-            per_share = None
-
+        per_share = api_amount if api_amount is not None else (
+            annual / frequency if annual is not None else None
+        )
         total = per_share * shares if per_share is not None else None
         amount_info = (
-            [
-                f"Geschat dividend per aandeel: {per_share:.4f} {currency}",
-                f"Geschat bruto totaal: {total:.4f} {currency}",
-                f"Aangenomen uitkeringsfrequentie: {frequency} keer per jaar"
-            ] if per_share is not None else
-            ["Geschat dividendbedrag: onbekend"]
+            [f"Geschat dividend per aandeel: {per_share:.4f} {currency}",
+             f"Geschat bruto totaal: {total:.4f} {currency}",
+             f"Aangenomen uitkeringsfrequentie: {frequency} keer per jaar"]
+            if per_share is not None else ["Geschat dividendbedrag: onbekend"]
         )
-
         extra = [
-            f"Regio: {region}",
-            f"Beurs: {details.get('exchange', 'Onbekend')}",
+            f"Regio: {region}", f"Beurs: {details.get('exchange', 'Onbekend')}",
             f"Jaarlijks dividend per aandeel: {annual if annual is not None else 'Onbekend'} {currency}",
             f"TTM dividend per aandeel: {ttm if ttm is not None else 'Onbekend'} {currency}"
         ] + amount_info + [
             "Datum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie."
         ]
-
-        add_event(
-            ticker, shares, next_date, "geschatte dividendbetaling",
-            currency, source, per_share, "estimated",
-            extra_description=extra
-        )
+        add_event(ticker, shares, next_date, "geschatte dividendbetaling",
+                  currency, source, per_share, "estimated", extra_description=extra)
         print(f"{ticker}: {next_date} | bedrag: {total if total is not None else 'onbekend'} {currency}")
 
 
@@ -446,7 +374,6 @@ def build_dividend_calendar():
     portfolio = load_json(PORTFOLIO_FILE)
     holdings = portfolio.get("holdings", {})
     watchlist = portfolio.get("watchlist", [])
-
     all_holdings = dict(holdings)
     watchlist_set = set(watchlist) if portfolio.get("include_watchlist", True) else set()
     for ticker in watchlist_set:
@@ -456,9 +383,7 @@ def build_dividend_calendar():
     for ticker, shares in all_holdings.items():
         if ticker.endswith(".MX") or ticker in REGIONAL_TICKERS:
             continue
-
         is_watchlist = ticker in watchlist_set and ticker not in holdings
-
         print(f"\nCHECK TICKER: {ticker}")
         found = get_fmp_dividend_events(ticker, shares, is_watchlist)
         if not found:
@@ -479,7 +404,6 @@ def build_dividend_calendar():
         source = item.get("source", "Mexico JSON")
         ex_date = safe_date(item.get("ex_date"))
         pay_date = safe_date(item.get("payment_date"))
-
         if ex_date:
             add_event(ticker, shares, ex_date, "ex-dividend date", currency,
                       source, amount, item.get("ex_date_status", "estimated"))
@@ -494,12 +418,9 @@ def build_dividend_calendar():
     events.sort(key=lambda item: item["date"])
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = make_calendar_header("Dividend Calendar", "-//Dividend Calendar//EN")
-
     for event in events:
-        add_ics_event(
-            lines, event["uid"], event["date"], event["summary"],
-            event["description"], stamp
-        )
+        add_ics_event(lines, event["uid"], event["date"], event["summary"],
+                      event["description"], stamp)
     lines.append("END:VCALENDAR")
     write_ics(OUTPUT_FILE, lines)
 
@@ -520,7 +441,6 @@ def build_dividend_calendar():
 # --------------------------------------------------
 
 def normalize_currency(value):
-    """Normaliseert valutacodes voor een veilige vergelijking."""
     if value is None:
         return None
     text = str(value).strip().upper()
@@ -529,41 +449,34 @@ def normalize_currency(value):
 
 
 def get_yahoo_currency(yahoo_symbol):
-    """
-    Haalt de handelsvaluta op via Yahoo Finance.
-    None betekent dat de valuta niet betrouwbaar kon worden vastgesteld.
-    """
+    """Haalt handelsvaluta op; geeft None terug als deze niet bevestigd kan worden."""
     try:
         fast_info = yf.Ticker(yahoo_symbol).fast_info
-        return normalize_currency(fast_info.get("currency"))
+        currency = normalize_currency(fast_info.get("currency"))
+        if currency:
+            return currency
     except Exception as error:
-        print(f"YAHOO VALUTA NIET BESCHIKBAAR ({yahoo_symbol}): {error}")
+        print(f"YAHOO FAST_INFO VALUTA NIET BESCHIKBAAR ({yahoo_symbol}): {error}")
+
+    # Fallback voor yfinance-versies/accounts waarbij fast_info geen valuta levert.
+    try:
+        info = yf.Ticker(yahoo_symbol).get_info()
+        return normalize_currency(info.get("currency"))
+    except Exception as error:
+        print(f"YAHOO VALUTA FALLBACK MISLUKT ({yahoo_symbol}): {error}")
         return None
 
 
 def get_yahoo_quote(ticker, yahoo_symbol):
-    """
-    Haalt ongeveer één jaar koershistorie op via Yahoo Finance.
-    Gebruikt de laatste beschikbare slotkoers en het laagste/hoogste
-    dagkoersniveau in de opgehaalde periode.
-    Ondersteunt zowel gewone kolommen als MultiIndex-kolommen.
-    """
     try:
         frame = yf.download(
-            yahoo_symbol,
-            period="1y",
-            interval="1d",
-            auto_adjust=False,
-            progress=False,
-            threads=False
+            yahoo_symbol, period="1y", interval="1d",
+            auto_adjust=False, progress=False, threads=False
         )
-
         if frame is None or frame.empty:
             print(f"YAHOO GEEN DATA: {ticker} ({yahoo_symbol})")
             return None
 
-        # yfinance kan kolommen als MultiIndex teruggeven.
-        # Zoek de kolomlaag waarin Open/High/Low/Close staan.
         if getattr(frame.columns, "nlevels", 1) > 1:
             flattened = False
             for level in range(frame.columns.nlevels):
@@ -585,8 +498,6 @@ def get_yahoo_quote(ticker, yahoo_symbol):
         close_values = frame["Close"].dropna()
         low_values = frame["Low"].dropna()
         high_values = frame["High"].dropna()
-
-        # Extra bescherming als een yfinance-versie een DataFrame teruggeeft.
         if getattr(close_values, "ndim", 1) > 1:
             close_values = close_values.squeeze()
         if getattr(low_values, "ndim", 1) > 1:
@@ -601,47 +512,35 @@ def get_yahoo_quote(ticker, yahoo_symbol):
         price = safe_amount(close_values.iloc[-1])
         year_low = safe_amount(low_values.min()) if not low_values.empty else None
         year_high = safe_amount(high_values.max()) if not high_values.empty else None
-
         if price is None or price <= 0:
             print(f"YAHOO ONGELDIGE KOERS: {ticker} ({yahoo_symbol})")
             return None
 
         last_index = close_values.index[-1]
-        timestamp = (
-            last_index.isoformat()
-            if hasattr(last_index, "isoformat")
-            else str(last_index)
-        )
-
+        timestamp = last_index.isoformat() if hasattr(last_index, "isoformat") else str(last_index)
         yahoo_currency = get_yahoo_currency(yahoo_symbol)
-
         return {
-            "price": price,
-            "yearLow": year_low,
-            "yearHigh": year_high,
-            "timestamp": timestamp,
-            "symbol": yahoo_symbol,
+            "price": price, "yearLow": year_low, "yearHigh": year_high,
+            "timestamp": timestamp, "symbol": yahoo_symbol,
             "currency": yahoo_currency
         }
-
     except Exception as error:
         print(f"YAHOO FOUT {ticker} ({yahoo_symbol}): {error}")
         return None
 
 
+# --------------------------------------------------
+# KOERSWAARSCHUWINGEN
+# --------------------------------------------------
+
 def build_price_alerts():
-    """
-    Maakt altijd price-alerts.json en price-alerts.ics aan.
-    Yahoo Finance is de koersbron. Er worden geen koersen verzonnen.
-    """
     print("\n--------------------------------")
     print("START KOERSBEWAKING")
     print("--------------------------------")
 
     checked_at = datetime.now(timezone.utc).isoformat()
-    results = []
-    alerts = []
-    unavailable = []
+    results, alerts, unavailable = [], [], []
+    currency_issues = []
 
     cost_data = load_json(AVERAGE_COSTS_FILE)
     cost_holdings = cost_data.get("holdings", {}) if isinstance(cost_data, dict) else {}
@@ -653,22 +552,23 @@ def build_price_alerts():
         print("Koersbron: Yahoo Finance")
 
         for ticker, details in cost_holdings.items():
+            if not isinstance(details, dict):
+                unavailable.append(ticker)
+                results.append({"ticker": ticker, "status": "invalid_cost_entry"})
+                print(f"ONGELDIGE POSITIE IN average_costs.json: {ticker}")
+                continue
+
             yahoo_symbol = YAHOO_SYMBOLS.get(ticker, ticker)
             currency = details.get("currency", "Onbekend")
             average_cost = safe_amount(details.get("average_cost"))
-
             quote = get_yahoo_quote(ticker, yahoo_symbol)
 
             if not quote:
                 unavailable.append(ticker)
                 results.append({
-                    "ticker": ticker,
-                    "yahoo_symbol": yahoo_symbol,
-                    "currency": currency,
-                    "average_cost": average_cost,
-                    "current_price": None,
-                    "year_low": None,
-                    "year_high": None,
+                    "ticker": ticker, "yahoo_symbol": yahoo_symbol,
+                    "currency": currency, "average_cost": average_cost,
+                    "current_price": None, "year_low": None, "year_high": None,
                     "status": "quote_unavailable"
                 })
                 continue
@@ -679,56 +579,29 @@ def build_price_alerts():
             yahoo_currency = normalize_currency(quote.get("currency"))
             cost_currency = normalize_currency(currency)
 
-            if average_cost is None or average_cost <= 0 or price is None or price <= 0:
+            if price is None or price <= 0:
                 unavailable.append(ticker)
-                print(f"ONGELDIGE AANKOOPPRIJS OF KOERS: {ticker}")
                 results.append({
-                    "ticker": ticker,
-                    "yahoo_symbol": yahoo_symbol,
-                    "currency": currency,
-                    "average_cost": average_cost,
-                    "current_price": price,
-                    "year_low": year_low,
-                    "year_high": year_high,
-                    "status": "invalid_quote_or_cost"
+                    "ticker": ticker, "yahoo_symbol": yahoo_symbol,
+                    "currency": currency, "current_price": price,
+                    "year_low": year_low, "year_high": year_high,
+                    "status": "invalid_quote"
                 })
                 continue
 
-            # Vergelijk uitsluitend als beide valuta's bekend en gelijk zijn.
-            if not yahoo_currency or not cost_currency or yahoo_currency != cost_currency:
-                unavailable.append(ticker)
-                reason = (
-                    "currency_unknown"
-                    if not yahoo_currency or not cost_currency
-                    else "currency_mismatch"
-                )
-                print(
-                    f"VALUTA NIET VEILIG TE VERGELIJKEN: {ticker} | "
-                    f"aankoopvaluta={currency} | "
-                    f"Yahoo-valuta={yahoo_currency or 'onbekend'}"
-                )
-                results.append({
-                    "ticker": ticker,
-                    "yahoo_symbol": yahoo_symbol,
-                    "currency": currency,
-                    "yahoo_currency": yahoo_currency,
-                    "average_cost": average_cost,
-                    "current_price": price,
-                    "year_low": year_low,
-                    "year_high": year_high,
-                    "quote_timestamp": quote.get("timestamp"),
-                    "status": reason
-                })
-                continue
-
-            difference = price - average_cost
-            difference_percent = difference / average_cost * 100
+            # De 52-weeks-afstand gebruikt uitsluitend Yahoo-koersdata.
+            # Deze controle blijft dus geldig, ook als aankoopvaluta niet matcht.
             low_distance_percent = (
                 (price - year_low) / year_low * 100
                 if year_low is not None and year_low > 0 else None
             )
 
-            results.append({
+            currency_matches = bool(
+                yahoo_currency and cost_currency and yahoo_currency == cost_currency
+            )
+            cost_is_valid = average_cost is not None and average_cost > 0
+
+            result = {
                 "ticker": ticker,
                 "yahoo_symbol": yahoo_symbol,
                 "currency": currency,
@@ -737,64 +610,80 @@ def build_price_alerts():
                 "current_price": price,
                 "year_low": year_low,
                 "year_high": year_high,
-                "difference": round(difference, 4),
-                "difference_percent": round(difference_percent, 2),
                 "distance_from_year_low_percent": (
                     round(low_distance_percent, 2)
                     if low_distance_percent is not None else None
                 ),
                 "quote_timestamp": quote.get("timestamp"),
-                "checked_at": checked_at,
-                "status": "ok"
-            })
+                "checked_at": checked_at
+            }
 
-            print(
-                f"{ticker}: koers {price:.4f} {yahoo_currency} | "
-                f"gem. aankoop {average_cost:.4f} {currency} | "
-                f"52-weeks laag {year_low if year_low is not None else 'onbekend'}"
-            )
-
-            if price < average_cost:
-                alerts.append({
-                    "ticker": ticker,
-                    "type": "below_average_cost",
-                    "date": TODAY.isoformat(),
-                    "price": price,
-                    "average_cost": average_cost,
-                    "currency": currency,
-                    "difference_percent": round(difference_percent, 2)
+            # Alleen aankoopprijsvergelijking bij geldige aankoopprijs én gelijke valuta.
+            if currency_matches and cost_is_valid:
+                difference = price - average_cost
+                difference_percent = difference / average_cost * 100
+                result.update({
+                    "difference": round(difference, 4),
+                    "difference_percent": round(difference_percent, 2),
+                    "status": "ok"
                 })
+                if price < average_cost:
+                    alerts.append({
+                        "ticker": ticker, "type": "below_average_cost",
+                        "date": TODAY.isoformat(), "price": price,
+                        "average_cost": average_cost, "currency": yahoo_currency,
+                        "difference_percent": round(difference_percent, 2)
+                    })
+            else:
+                if not currency_matches:
+                    status = "currency_unknown" if not yahoo_currency or not cost_currency else "currency_mismatch"
+                    currency_issues.append({
+                        "ticker": ticker, "cost_currency": currency,
+                        "yahoo_currency": yahoo_currency, "status": status
+                    })
+                    print(
+                        f"VALUTA NIET GELIJK: {ticker} | aankoop={currency} | "
+                        f"Yahoo={yahoo_currency or 'onbekend'}; aankoopprijs-alert overgeslagen."
+                    )
+                if not cost_is_valid:
+                    status = "invalid_average_cost"
+                    print(f"ONGELDIGE GEMIDDELDE AANKOOPPRIJS: {ticker}")
+                result["status"] = status if not currency_matches or not cost_is_valid else "ok"
 
+            # 52-weeks-waarschuwing onafhankelijk van aankoopvaluta.
             if (
                 low_distance_percent is not None
                 and 0 <= low_distance_percent <= PRICE_NEAR_LOW_PERCENT
             ):
                 alerts.append({
-                    "ticker": ticker,
-                    "type": "near_52_week_low",
-                    "date": TODAY.isoformat(),
-                    "price": price,
-                    "year_low": year_low,
-                    "currency": currency,
+                    "ticker": ticker, "type": "near_52_week_low",
+                    "date": TODAY.isoformat(), "price": price,
+                    "year_low": year_low, "currency": yahoo_currency or "Yahoo-valuta onbekend",
                     "distance_percent": round(low_distance_percent, 2)
                 })
 
+            results.append(result)
+            print(
+                f"{ticker}: koers {price:.4f} {yahoo_currency or 'valuta onbekend'} | "
+                f"52-weeks laag {year_low if year_low is not None else 'onbekend'} | "
+                f"status {result['status']}"
+            )
             time.sleep(0.15)
 
     write_json(PRICE_ALERTS_JSON, {
         "checked_at": checked_at,
         "near_52_week_low_threshold_percent": PRICE_NEAR_LOW_PERCENT,
         "price_source": "Yahoo Finance",
-        "currency_check": "Only matching, verified currencies are compared",
-        "status": "partial" if unavailable else "ok",
+        "currency_check": "Average-cost alerts require matching verified currencies; 52-week-low alerts use Yahoo data only",
+        "status": "partial" if unavailable or currency_issues else "ok",
         "unavailable_tickers": unavailable,
+        "currency_issues": currency_issues,
         "results": results,
         "alerts": alerts
     })
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = make_calendar_header("Koerswaarschuwingen", "-//Price Alerts//EN")
-
     for alert in alerts:
         ticker = alert["ticker"]
         if alert["type"] == "below_average_cost":
@@ -811,19 +700,18 @@ def build_price_alerts():
                 f"52-weeks laag: {alert['year_low']:.4f} {alert['currency']}\n"
                 f"Boven 52-weeks laag: {alert['distance_percent']:.2f}%"
             )
-
         uid = f"{ticker}-{alert['type']}@price-alerts"
         add_ics_event(lines, uid, TODAY, summary, description, stamp)
 
     if not alerts:
         print("Geen actieve koerswaarschuwingen; lege koersagenda wordt aangemaakt.")
-
     lines.append("END:VCALENDAR")
     write_ics(PRICE_ALERTS_ICS, lines)
 
     print("\nKOERSBEWAKING KLAAR")
-    print(f"Koersen verwerkt: {sum(1 for item in results if item.get('status') == 'ok')}")
+    print(f"Koersen verwerkt: {len(results) - len(unavailable)}")
     print(f"Niet beschikbare tickers: {len(unavailable)}")
+    print(f"Valutaproblemen: {len(currency_issues)}")
     print(f"Waarschuwingen: {len(alerts)}")
     print(f"JSON: {PRICE_ALERTS_JSON}")
     print(f"Agenda: {PRICE_ALERTS_ICS}")
