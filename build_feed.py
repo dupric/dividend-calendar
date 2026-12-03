@@ -486,9 +486,9 @@ def build_dividend_calendar():
 
 def get_fmp_quotes(symbols):
     """
-    Probeert eerst batch-quote. Als die niet werkt of geen bruikbare
-    resultaten geeft, probeert de functie per symbool de quote-endpoint.
-    Beschikbaarheid blijft afhankelijk van het FMP-abonnement.
+    Probeert eerst batch-quote. Daarna probeert hij PER ONTBREKEND SYMBOOL
+    de individuele quote-endpoint. Dit gebeurt dus ook als batch-quote
+    slechts een deel van de aangevraagde koersen teruggeeft.
     """
     all_rows = []
     if not FMP_API_KEY:
@@ -496,9 +496,11 @@ def get_fmp_quotes(symbols):
         return all_rows
 
     batch_size = 20
+    returned_symbols = set()
+
+    # Stap 1: batch-aanvragen
     for start in range(0, len(symbols), batch_size):
         batch = symbols[start:start + batch_size]
-        batch_rows = []
         try:
             response = requests.get(
                 "https://financialmodelingprep.com/stable/batch-quote",
@@ -507,35 +509,52 @@ def get_fmp_quotes(symbols):
             )
             response.raise_for_status()
             rows = response.json()
+
             if isinstance(rows, list):
-                batch_rows = rows
-                print(f"FMP BATCH QUOTE: {len(rows)} resultaten voor {len(batch)} symbolen.")
+                for row in rows:
+                    if isinstance(row, dict) and row.get("symbol"):
+                        all_rows.append(row)
+                        returned_symbols.add(row["symbol"])
+                print(
+                    f"FMP BATCH QUOTE: {len(rows)} resultaten "
+                    f"voor {len(batch)} aangevraagde symbolen."
+                )
             else:
                 print(f"FMP BATCH QUOTE: onverwacht antwoord voor {batch}.")
         except Exception as error:
             print(f"FMP BATCH QUOTE WARNING ({', '.join(batch)}): {error}")
 
-        # Bij een lege batchreactie proberen we per aandeel.
-        if not batch_rows:
-            for symbol in batch:
-                try:
-                    response = requests.get(
-                        "https://financialmodelingprep.com/stable/quote",
-                        params={"symbol": symbol, "apikey": FMP_API_KEY},
-                        timeout=TIMEOUT
-                    )
-                    response.raise_for_status()
-                    rows = response.json()
-                    if isinstance(rows, list) and rows:
-                        batch_rows.extend(rows)
-                        print(f"FMP INDIVIDUAL QUOTE: {symbol} OK")
-                    else:
-                        print(f"FMP INDIVIDUAL QUOTE: geen data voor {symbol}")
-                    time.sleep(0.25)
-                except Exception as error:
-                    print(f"FMP INDIVIDUAL QUOTE WARNING {symbol}: {error}")
+    # Stap 2: individueel proberen voor ieder ontbrekend symbool
+    missing_symbols = [symbol for symbol in symbols if symbol not in returned_symbols]
+    if missing_symbols:
+        print(
+            f"FMP INDIVIDUAL FALLBACK: {len(missing_symbols)} "
+            "ontbrekende symbolen worden apart geprobeerd."
+        )
 
-        all_rows.extend(batch_rows)
+    for symbol in missing_symbols:
+        try:
+            response = requests.get(
+                "https://financialmodelingprep.com/stable/quote",
+                params={"symbol": symbol, "apikey": FMP_API_KEY},
+                timeout=TIMEOUT
+            )
+            response.raise_for_status()
+            rows = response.json()
+
+            if isinstance(rows, list) and rows:
+                for row in rows:
+                    if isinstance(row, dict) and row.get("symbol"):
+                        all_rows.append(row)
+                        returned_symbols.add(row["symbol"])
+                print(f"FMP INDIVIDUAL QUOTE: {symbol} OK")
+            else:
+                print(f"FMP INDIVIDUAL QUOTE: geen data voor {symbol}")
+        except Exception as error:
+            print(f"FMP INDIVIDUAL QUOTE WARNING {symbol}: {error}")
+
+        # Beperk het aantal snelle opeenvolgende API-aanvragen.
+        time.sleep(0.25)
 
     return all_rows
 
