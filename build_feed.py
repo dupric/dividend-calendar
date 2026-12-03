@@ -48,7 +48,6 @@ av_blocked = False
 def currency_for_ticker(ticker):
     if ticker.upper().endswith(".MX"):
         return "MXN"
-
     return cfg.get("currency", "USD")
 
 
@@ -239,9 +238,8 @@ for ticker, shares in holdings.items():
 
     print(f"\nCHECK TICKER: {ticker}")
 
-    # Mexicaanse aandelen worden apart verwerkt.
     if ticker.upper().endswith(".MX"):
-        print(f"MEXICO: handled through mexico_dividends.json")
+        print("MEXICO: handled through mexico_dividends.json")
         continue
 
     ticker_events = 0
@@ -327,22 +325,26 @@ for ticker, shares in holdings.items():
 mexico_file = Path("mexico_dividends.json")
 
 if not mexico_file.exists():
-    raise SystemExit(
-        "ERROR: mexico_dividends.json not found"
-    )
+    raise SystemExit("ERROR: mexico_dividends.json not found")
 
 mexico_cfg = json.loads(
     mexico_file.read_text(encoding="utf-8")
 )
 
+mexico_holdings = mexico_cfg.get("holdings", {})
+
 for event in mexico_cfg.get("events", []):
 
     ticker = event["ticker"]
-    shares = safe_amount(event["shares"])
-    amount = safe_amount(event["dividend_per_share"])
+
+    # Aantallen automatisch uit mexico_dividends.json halen
+    shares = safe_amount(mexico_holdings.get(ticker, 0))
+
+    amount = safe_amount(event.get("dividend_per_share"))
     currency = event.get("currency", "MXN")
 
     if shares <= 0 or amount <= 0:
+        print(f"SKIPPED MEXICO: {ticker} - invalid shares or amount")
         continue
 
     gross = shares * amount
@@ -351,6 +353,8 @@ for event in mexico_cfg.get("events", []):
     pay_day = safe_date(event.get("payment_date"))
 
     print(f"\nMEXICO TICKER: {ticker}")
+    print(f"Shares: {shares}")
+    print(f"Estimated gross: {gross:.2f} {currency}")
 
     if ex_day and start <= ex_day <= end:
 
