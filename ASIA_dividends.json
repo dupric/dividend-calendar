@@ -1,1 +1,19 @@
 
+{
+  "region": "Japan",
+  "currency": "JPY",
+  "source": "User-provided IBKR portfolio screenshot",
+  "holdings": {
+    "9432": {
+      "shares": 100,
+      "exchange": "TSEJ",
+      "annual_dividend_per_share": 5.4,
+      "dividend_ttm_per_share": 5.35,
+      "next_dividend_date": "2027-03-30"
+    }
+  },
+  "notes": [
+    "Dividendbedragen en datum zijn overgenomen uit de aangeleverde screenshot; niet onafhankelijk gecontroleerd.",
+    "Ticker 9432 is weergegeven zoals in de screenshot; voor externe databronnen kan een suffix zoals .T nodig zijn."
+  ]
+}
