@@ -1,15 +1,14 @@
-
 {
   "region": "Europe",
   "currency": "EUR",
-  "source": "User-provided IBKR portfolio screenshots",
+  "source": "IBKR portfolio screenshots and estimates",
   "holdings": {
     "MBG": {
       "shares": 10,
       "exchange": "IBIS",
-      "annual_dividend_per_share": null,
-      "dividend_ttm_per_share": 3.5,
-      "next_dividend_date": null
+      "annual_dividend_per_share": 3.36,
+      "dividend_ttm_per_share": 3.50,
+      "next_dividend_date": "2027-04-21"
     },
     "AGN": {
       "shares": 10,
@@ -49,7 +48,7 @@
     "ENEL": {
       "shares": 5,
       "exchange": "BVME",
-      "annual_dividend_per_share": 0.5,
+      "annual_dividend_per_share": 0.50,
       "dividend_ttm_per_share": 0.49,
       "next_dividend_date": "2027-01-18"
     },
@@ -70,21 +69,23 @@
     "SU": {
       "shares": 0.7,
       "exchange": "SBF",
-      "annual_dividend_per_share": 4.2,
-      "dividend_ttm_per_share": 4.2,
+      "annual_dividend_per_share": 4.20,
+      "dividend_ttm_per_share": 4.20,
       "next_dividend_date": "2027-05-07"
     },
     "MELE": {
       "shares": 18,
       "exchange": "ENEXT.BE",
-      "annual_dividend_per_share": 3.7,
-      "dividend_ttm_per_share": 3.7,
+      "annual_dividend_per_share": 3.70,
+      "dividend_ttm_per_share": 3.70,
       "next_dividend_date": "2027-05-17"
     }
   },
   "notes": [
-    "Dividendbedragen en datums zijn overgenomen uit de aangeleverde screenshots; niet onafhankelijk gecontroleerd.",
-    "MBG heeft in de screenshot geen volgende dividenddatum of Annual Div-waarde.",
-    "SHELL.1RT is niet opgenomen: dit lijkt een rechten-/corporate-actionpositie en toont geen dividendgegevens."
+    "Alle Europese dividendbedragen zijn in EUR.",
+    "MBG: geschat jaar­dividend van EUR 3.36 per aandeel en geschatte datum 21 april 2027.",
+    "Voor MBG is het dividendbedrag een raming en geen officieel aangekondigd dividend.",
+    "De overige dividendbedragen en datums zijn overgenomen uit de aangeleverde IBKR-screenshots en niet onafhankelijk gecontroleerd.",
+    "SHELL.1RT is niet opgenomen omdat dit een rechten-/corporate-actionpositie lijkt."
   ]
 }
