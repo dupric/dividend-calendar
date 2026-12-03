@@ -9,15 +9,18 @@ from pathlib import Path
 # INSTELLINGEN
 # --------------------------------------------------
 
-API_KEY = os.environ.get("FMP_API_KEY")
+FMP_API_KEY = os.environ.get("FMP_API_KEY")
+AV_API_KEY = os.environ.get("ALPHA_VANTAGE_API_KEY")
 
-if not API_KEY:
+if not FMP_API_KEY:
     raise SystemExit("Missing FMP_API_KEY GitHub secret")
+
+if not AV_API_KEY:
+    raise SystemExit("Missing ALPHA_VANTAGE_API_KEY GitHub secret")
 
 cfg = json.loads(Path("portfolio.json").read_text())
 holdings = dict(cfg["holdings"])
 
-# Neem toekomstige aankopen uit de watchlist mee
 if cfg.get("include_watchlist"):
     for ticker in cfg.get("watchlist", []):
         holdings.setdefault(ticker, 0.0)
@@ -26,9 +29,10 @@ start = date.today()
 end = start + timedelta(days=400)
 
 all_events = []
+event_uids = set()
 errors = []
-successful_tickers = 0
 empty_tickers = []
+successful_tickers = 0
 
 
 # --------------------------------------------------
@@ -46,6 +50,12 @@ def ics_escape(value):
 
 
 def add_event(uid, day, summary, description):
+
+    if uid in event_uids:
+        return
+
+    event_uids.add(uid)
+
     all_events.extend([
         "BEGIN:VEVENT",
         f"UID:{uid}",
@@ -58,160 +68,232 @@ def add_event(uid, day, summary, description):
 
 
 # --------------------------------------------------
-# HANDMATIGE MAIN DIVIDENDEN
-# LET OP: DATUMS EN BEDRAGEN NOG VERIFIËREN
+# GEGEVENS OMZETTEN NAAR KALENDEREVENEMENTEN
 # --------------------------------------------------
 
-def add_main_dividends(shares):
+def add_dividend_records(ticker, shares, rows, source):
 
-    manual_dividends = [
-        ("2026-12-08", "2026-12-15", 0.265),
-        ("2026-12-18", "2026-12-28", 0.300),
-        ("2027-01-08", "2027-01-15", 0.270),
-        ("2027-02-05", "2027-02-12", 0.270),
-        ("2027-03-08", "2027-03-15", 0.270),
-    ]
+    events_before = len(event_uids)
 
-    for ex_date, pay_date, amount in manual_dividends:
+    for row in rows:
 
-        ex_day = date.fromisoformat(ex_date)
-        pay_day = date.fromisoformat(pay_date)
-        gross = shares * amount
-
-        if start <= ex_day <= end:
-            add_event(
-                f"MAIN-{ex_date}-ex@dividend-calendar",
-                ex_day,
-                "MAIN: ex-dividend",
-                f"Shares: {shares}; "
-                f"dividend/share: {amount:.3f}; "
-                f"estimated gross: {gross:.2f} USD. "
-                "Manual data; verify with Main Street Capital."
-            )
-
-        if start <= pay_day <= end:
-            add_event(
-                f"MAIN-{pay_date}-pay@dividend-calendar",
-                pay_day,
-                "MAIN: expected dividend payment",
-                f"Shares: {shares}; "
-                f"dividend/share: {amount:.3f}; "
-                f"estimated gross: {gross:.2f} USD. "
-                "Manual data; verify with Main Street Capital."
-            )
-
-
-# --------------------------------------------------
-# DIVIDENDGEGEVENS OPHALEN
-# --------------------------------------------------
-
-for ticker, shares in holdings.items():
-
-    print(f"CHECK TICKER: {ticker}")
-
-    try:
-
-        response = requests.get(
-            "https://financialmodelingprep.com/stable/dividends",
-            params={
-                "symbol": ticker,
-                "apikey": API_KEY
-            },
-            timeout=30
-        )
-
-        response.raise_for_status()
-
-        rows = response.json()
-
-        if not isinstance(rows, list):
-            raise ValueError(
-                f"Unexpected API response: {str(rows)[:200]}"
-            )
-
-        print(
-            f"CHECK TICKER: {ticker} - "
-            f"FMP records: {len(rows)}"
-        )
-
-        # MAIN fallback bij lege FMP-resultaten
-        if ticker == "MAIN" and len(rows) == 0:
-
-            print(
-                "FMP returned no MAIN records; "
-                "using manual fallback."
-            )
-
-            add_main_dividends(shares)
-            continue
-
-        if len(rows) == 0:
-            empty_tickers.append(ticker)
-
-        successful_tickers += 1
-
-        for row in rows:
-
+        if source == "FMP":
             ex_date = row.get("date")
             pay_date = row.get("paymentDate")
             amount = float(row.get("dividend") or 0)
 
-            # EX-DIVIDENDDATUM
+        else:
+            ex_date = row.get("ex_dividend_date")
+            pay_date = row.get("payment_date")
+            amount = float(row.get("amount") or 0)
 
-            if ex_date:
+        if not amount:
+            continue
 
-                d = date.fromisoformat(ex_date[:10])
+        gross = shares * amount
 
-                if start <= d <= end:
+        if ex_date:
 
-                    gross = shares * amount
+            ex_day = date.fromisoformat(ex_date[:10])
 
-                    add_event(
-                        f"{ticker}-{ex_date}-ex@dividend-calendar",
-                        d,
-                        f"{ticker}: ex-dividend",
-                        f"Shares: {shares}; "
-                        f"dividend/share: {amount:.6f}; "
-                        f"estimated gross: {gross:.2f} "
-                        f"{cfg.get('currency', 'USD')}. "
-                        "Source: FMP."
-                    )
+            if start <= ex_day <= end:
 
-            # BETAALDATUM
+                add_event(
+                    f"{ticker}-{ex_day}-ex@dividend-calendar",
+                    ex_day,
+                    f"{ticker}: ex-dividend",
+                    f"Shares: {shares}; "
+                    f"dividend/share: {amount:.6f}; "
+                    f"estimated gross: {gross:.2f} "
+                    f"{cfg.get('currency', 'USD')}. "
+                    f"Source: {source}."
+                )
 
-            if pay_date:
+        if pay_date:
 
-                d = date.fromisoformat(pay_date[:10])
+            pay_day = date.fromisoformat(pay_date[:10])
 
-                if start <= d <= end:
+            if start <= pay_day <= end:
 
-                    gross = shares * amount
+                add_event(
+                    f"{ticker}-{pay_day}-pay@dividend-calendar",
+                    pay_day,
+                    f"{ticker}: expected dividend payment",
+                    f"Shares: {shares}; "
+                    f"dividend/share: {amount:.6f}; "
+                    f"estimated gross: {gross:.2f} "
+                    f"{cfg.get('currency', 'USD')}. "
+                    f"Source: {source}. Verify payment date with broker."
+                )
 
-                    add_event(
-                        f"{ticker}-{pay_date}-pay@dividend-calendar",
-                        d,
-                        f"{ticker}: expected dividend payment",
-                        f"Shares: {shares}; "
-                        f"dividend/share: {amount:.6f}; "
-                        f"estimated gross: {gross:.2f} "
-                        f"{cfg.get('currency', 'USD')}. "
-                        "Verify payment date with broker."
-                    )
+    return len(event_uids) - events_before
+
+
+# --------------------------------------------------
+# BRON 1: FINANCIAL MODELING PREP
+# --------------------------------------------------
+
+def get_fmp_dividends(ticker):
+
+    response = requests.get(
+        "https://financialmodelingprep.com/stable/dividends",
+        params={
+            "symbol": ticker,
+            "apikey": FMP_API_KEY
+        },
+        timeout=30
+    )
+
+    response.raise_for_status()
+
+    rows = response.json()
+
+    if not isinstance(rows, list):
+        raise ValueError(
+            f"Unexpected FMP response: {str(rows)[:200]}"
+        )
+
+    return rows
+
+
+# --------------------------------------------------
+# BRON 2: ALPHA VANTAGE
+# --------------------------------------------------
+
+def get_alpha_vantage_dividends(ticker):
+
+    response = requests.get(
+        "https://www.alphavantage.co/query",
+        params={
+            "function": "DIVIDENDS",
+            "symbol": ticker,
+            "apikey": AV_API_KEY
+        },
+        timeout=30
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    if not isinstance(data, dict):
+        raise ValueError("Unexpected Alpha Vantage response")
+
+    if "Error Message" in data:
+        raise ValueError(data["Error Message"])
+
+    if "Note" in data or "Information" in data:
+        raise ValueError(
+            data.get("Note") or data.get("Information")
+        )
+
+    rows = data.get("data")
+
+    if not isinstance(rows, list):
+        raise ValueError(
+            f"No dividend data returned: {str(data)[:200]}"
+        )
+
+    return rows
+
+
+# --------------------------------------------------
+# DIVIDENDEN OPHALEN
+# --------------------------------------------------
+
+for ticker, shares in holdings.items():
+
+    print(f"\nCHECK TICKER: {ticker}")
+
+    ticker_events = 0
+    fmp_error = None
+
+    # Eerst FMP proberen
+    try:
+
+        fmp_rows = get_fmp_dividends(ticker)
+
+        print(
+            f"FMP: {ticker} - "
+            f"{len(fmp_rows)} records"
+        )
+
+        ticker_events = add_dividend_records(
+            ticker,
+            shares,
+            fmp_rows,
+            "FMP"
+        )
+
+        if ticker_events > 0:
+            print(
+                f"SUCCESS: {ticker} via FMP - "
+                f"{ticker_events} events"
+            )
 
     except Exception as exc:
 
-        errors.append(f"{ticker}: {exc}")
+        fmp_error = str(exc)
 
         print(
-            f"WARNING: {ticker} could not be refreshed: {exc}"
+            f"FMP WARNING: {ticker}: {fmp_error}"
         )
 
-        # MAIN fallback bij API-fout
-        if ticker == "MAIN":
+    # Alleen bij geen toekomstige FMP-evenementen
+    # Alpha Vantage als tweede bron proberen
 
-            print("Using manual MAIN dividend fallback.")
+    if ticker_events == 0:
 
-            add_main_dividends(shares)
+        print(
+            f"Trying Alpha Vantage for {ticker}"
+        )
+
+        try:
+
+            av_rows = get_alpha_vantage_dividends(ticker)
+
+            print(
+                f"ALPHA VANTAGE: {ticker} - "
+                f"{len(av_rows)} records"
+            )
+
+            ticker_events = add_dividend_records(
+                ticker,
+                shares,
+                av_rows,
+                "Alpha Vantage"
+            )
+
+            if ticker_events > 0:
+
+                print(
+                    f"SUCCESS: {ticker} via Alpha Vantage - "
+                    f"{ticker_events} events"
+                )
+
+            else:
+
+                print(
+                    f"NO FUTURE EVENTS: {ticker}"
+                )
+                empty_tickers.append(ticker)
+
+        except Exception as exc:
+
+            error_message = (
+                f"{ticker}: FMP: {fmp_error}; "
+                f"Alpha Vantage: {exc}"
+            )
+
+            errors.append(error_message)
+
+            print(
+                f"WARNING: Both sources failed for "
+                f"{ticker}: {exc}"
+            )
+
+    if ticker_events > 0:
+        successful_tickers += 1
 
 
 # --------------------------------------------------
@@ -221,9 +303,8 @@ for ticker, shares in holdings.items():
 if not all_events:
 
     raise SystemExit(
-        "No dividend events returned; "
-        "refusing to overwrite calendar. "
-        + "; ".join(errors)
+        "No dividend events returned. "
+        "Existing calendar was not overwritten."
     )
 
 
@@ -248,24 +329,20 @@ Path("docs/dividend.ics").write_text(
 # RESULTAAT
 # --------------------------------------------------
 
-print("--------------------------------")
+print("\n--------------------------------")
 print("DIVIDEND CALENDAR UPDATE")
 print("--------------------------------")
 
 print(f"Tickers checked: {len(holdings)}")
-print(f"Tickers with API response: {successful_tickers}")
-print(f"Tickers with empty response: {empty_tickers}")
+print(f"Tickers with future events: {successful_tickers}")
+print(f"Tickers without future events: {empty_tickers}")
 print(f"Calendar events: {len(all_events) // 7}")
 
 if errors:
 
-    print("WARNING: Some tickers could not be refreshed:")
+    print("\nWARNING: Some tickers could not be refreshed:")
 
     for error in errors:
         print(error)
 
-else:
-
-    print("All tickers refreshed without API errors.")
-
-print("Wrote docs/dividend.ics")
+print("\nWrote docs/dividend.ics")
