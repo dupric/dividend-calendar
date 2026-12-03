@@ -1,6 +1,7 @@
 
 import json
 import os
+import time
 import requests
 from datetime import date, timedelta, datetime, timezone
 from pathlib import Path
@@ -33,6 +34,35 @@ event_uids = set()
 errors = []
 empty_tickers = []
 successful_tickers = 0
+
+
+# --------------------------------------------------
+# DATUM EN BEDRAG VEILIG INLEZEN
+# --------------------------------------------------
+
+def safe_date(value):
+
+    if value is None:
+        return None
+
+    value = str(value).strip()
+
+    if value.lower() in ("", "none", "null", "nan"):
+        return None
+
+    try:
+        return date.fromisoformat(value[:10])
+    except (ValueError, TypeError):
+        print(f"SKIPPED INVALID DATE: {value}")
+        return None
+
+
+def safe_amount(value):
+
+    try:
+        return float(value or 0)
+    except (ValueError, TypeError):
+        return 0.0
 
 
 # --------------------------------------------------
@@ -80,51 +110,49 @@ def add_dividend_records(ticker, shares, rows, source):
         if source == "FMP":
             ex_date = row.get("date")
             pay_date = row.get("paymentDate")
-            amount = float(row.get("dividend") or 0)
+            amount = safe_amount(row.get("dividend"))
 
         else:
             ex_date = row.get("ex_dividend_date")
             pay_date = row.get("payment_date")
-            amount = float(row.get("amount") or 0)
+            amount = safe_amount(row.get("amount"))
 
-        if not amount:
+        if amount <= 0:
             continue
 
         gross = shares * amount
 
-        if ex_date:
+        # Ex-dividenddatum
+        ex_day = safe_date(ex_date)
 
-            ex_day = date.fromisoformat(ex_date[:10])
+        if ex_day and start <= ex_day <= end:
 
-            if start <= ex_day <= end:
+            add_event(
+                f"{ticker}-{ex_day}-ex@dividend-calendar",
+                ex_day,
+                f"{ticker}: ex-dividend",
+                f"Shares: {shares}; "
+                f"dividend/share: {amount:.6f}; "
+                f"estimated gross: {gross:.2f} "
+                f"{cfg.get('currency', 'USD')}. "
+                f"Source: {source}."
+            )
 
-                add_event(
-                    f"{ticker}-{ex_day}-ex@dividend-calendar",
-                    ex_day,
-                    f"{ticker}: ex-dividend",
-                    f"Shares: {shares}; "
-                    f"dividend/share: {amount:.6f}; "
-                    f"estimated gross: {gross:.2f} "
-                    f"{cfg.get('currency', 'USD')}. "
-                    f"Source: {source}."
-                )
+        # Betaaldatum
+        pay_day = safe_date(pay_date)
 
-        if pay_date:
+        if pay_day and start <= pay_day <= end:
 
-            pay_day = date.fromisoformat(pay_date[:10])
-
-            if start <= pay_day <= end:
-
-                add_event(
-                    f"{ticker}-{pay_day}-pay@dividend-calendar",
-                    pay_day,
-                    f"{ticker}: expected dividend payment",
-                    f"Shares: {shares}; "
-                    f"dividend/share: {amount:.6f}; "
-                    f"estimated gross: {gross:.2f} "
-                    f"{cfg.get('currency', 'USD')}. "
-                    f"Source: {source}. Verify payment date with broker."
-                )
+            add_event(
+                f"{ticker}-{pay_day}-pay@dividend-calendar",
+                pay_day,
+                f"{ticker}: expected dividend payment",
+                f"Shares: {shares}; "
+                f"dividend/share: {amount:.6f}; "
+                f"estimated gross: {gross:.2f} "
+                f"{cfg.get('currency', 'USD')}. "
+                f"Source: {source}. Verify payment date with broker."
+            )
 
     return len(event_uids) - events_before
 
@@ -161,6 +189,9 @@ def get_fmp_dividends(ticker):
 # --------------------------------------------------
 
 def get_alpha_vantage_dividends(ticker):
+
+    # Gratis Alpha Vantage: minimaal 1 seconde tussen aanvragen
+    time.sleep(1.2)
 
     response = requests.get(
         "https://www.alphavantage.co/query",
@@ -239,14 +270,12 @@ for ticker, shares in holdings.items():
             f"FMP WARNING: {ticker}: {fmp_error}"
         )
 
-    # Alleen bij geen toekomstige FMP-evenementen
-    # Alpha Vantage als tweede bron proberen
+    # Alpha Vantage alleen proberen als FMP
+    # geen toekomstige kalendergebeurtenissen oplevert
 
     if ticker_events == 0:
 
-        print(
-            f"Trying Alpha Vantage for {ticker}"
-        )
+        print(f"Trying Alpha Vantage for {ticker}")
 
         try:
 
@@ -273,9 +302,7 @@ for ticker, shares in holdings.items():
 
             else:
 
-                print(
-                    f"NO FUTURE EVENTS: {ticker}"
-                )
+                print(f"NO FUTURE EVENTS: {ticker}")
                 empty_tickers.append(ticker)
 
         except Exception as exc:
