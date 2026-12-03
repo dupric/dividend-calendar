@@ -35,6 +35,13 @@ REGIONAL_TICKERS = {
     "ENEL", "WDP", "ECMPA", "SU", "MELE", "9432"
 }
 
+# Mexicaanse tickers die ook zonder .MX in portfolio.json kunnen staan.
+# Deze worden verwerkt via mexico_dividends.json en niet via FMP/Alpha Vantage.
+MEXICAN_TICKERS = {
+    "WALMEX", "GFNORTEO", "BBAJIOO", "BIMBOA", "ARA",
+    "BOLSAA", "FEMSAUBD", "FMTY14", "DANHOS13"
+}
+
 DIVIDEND_FREQUENCIES = {
     "AGN": 2, "TDIV": 4, "SHELL": 4, "SAN": 2,
     "KPN": 2, "ENEL": 2, "WDP": 1, "ECMPA": 1,
@@ -76,6 +83,12 @@ CURRENCY_ALIASES = {
 # --------------------------------------------------
 # HULPFUNCTIES
 # --------------------------------------------------
+
+def is_mexican_ticker(ticker):
+    """Herken Mexicaanse tickers met én zonder het achtervoegsel .MX."""
+    normalized = str(ticker).strip().upper()
+    return normalized.endswith(".MX") or normalized in MEXICAN_TICKERS
+
 
 def safe_date(value):
     if not value:
@@ -381,7 +394,9 @@ def build_dividend_calendar():
 
     successful_us = 0
     for ticker, shares in all_holdings.items():
-        if ticker.endswith(".MX") or ticker in REGIONAL_TICKERS:
+        if is_mexican_ticker(ticker) or ticker in REGIONAL_TICKERS:
+            if is_mexican_ticker(ticker):
+                print(f"{ticker}: overgeslagen bij FMP/Alpha Vantage; verwerking via mexico_dividends.json")
             continue
         is_watchlist = ticker in watchlist_set and ticker not in holdings
         print(f"\nCHECK TICKER: {ticker}")
