@@ -5,56 +5,56 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:NVDA-2026-12-23-pay@dividend-calendar
-DTSTAMP:20261203T142343Z
+DTSTAMP:20261203T142452Z
 DTSTART;VALUE=DATE:20261223
 SUMMARY:NVDA: expected dividend payment
 DESCRIPTION:Shares: 1.9895\; dividend/share: 0.250000\; estimated gross: 0.50 USD. Source: Alpha Vantage. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:KO-2026-12-15-pay@dividend-calendar
-DTSTAMP:20261203T142346Z
+DTSTAMP:20261203T142455Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:KO: expected dividend payment
 DESCRIPTION:Shares: 1.0055\; dividend/share: 0.530000\; estimated gross: 0.53 USD. Source: Alpha Vantage. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:O-2026-12-15-pay@dividend-calendar
-DTSTAMP:20261203T142347Z
+DTSTAMP:20261203T142456Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:O: expected dividend payment
 DESCRIPTION:Shares: 17.722\; dividend/share: 0.274000\; estimated gross: 4.86 USD. Source: Alpha Vantage. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE-2026-12-07-pay@dividend-calendar
-DTSTAMP:20261203T142353Z
+DTSTAMP:20261203T142501Z
 DTSTART;VALUE=DATE:20261207
 SUMMARY:PFE: expected dividend payment
 DESCRIPTION:Shares: 3\; dividend/share: 0.430000\; estimated gross: 1.29 USD. Source: Alpha Vantage. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:AGNC-2026-12-09-pay@dividend-calendar
-DTSTAMP:20261203T142354Z
+DTSTAMP:20261203T142502Z
 DTSTART;VALUE=DATE:20261209
 SUMMARY:AGNC: expected dividend payment
 DESCRIPTION:Shares: 1.0254\; dividend/share: 0.120000\; estimated gross: 0.12 USD. Source: Alpha Vantage. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:PK-2026-12-31-ex@dividend-calendar
-DTSTAMP:20261203T142357Z
+DTSTAMP:20261203T142505Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:PK: ex-dividend
 DESCRIPTION:Shares: 0.5\; dividend/share: 0.250000\; estimated gross: 0.12 USD. Source: Alpha Vantage.
 END:VEVENT
 BEGIN:VEVENT
 UID:PK-2027-01-15-pay@dividend-calendar
-DTSTAMP:20261203T142357Z
+DTSTAMP:20261203T142505Z
 DTSTART;VALUE=DATE:20270115
 SUMMARY:PK: expected dividend payment
 DESCRIPTION:Shares: 0.5\; dividend/share: 0.250000\; estimated gross: 0.12 USD. Source: Alpha Vantage. Verify payment date with broker.
 END:VEVENT
 BEGIN:VEVENT
 UID:ROL-2026-12-10-pay@dividend-calendar
-DTSTAMP:20261203T142401Z
+DTSTAMP:20261203T142508Z
 DTSTART;VALUE=DATE:20261210
 SUMMARY:ROL: expected dividend payment
 DESCRIPTION:Shares: 4.4729\; dividend/share: 0.200000\; estimated gross: 0.89 USD. Source: Alpha Vantage. Verify payment date with broker.
