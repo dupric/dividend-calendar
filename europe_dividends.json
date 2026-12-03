@@ -1,1 +1,90 @@
 
+{
+  "region": "Europe",
+  "currency": "EUR",
+  "source": "User-provided IBKR portfolio screenshots",
+  "holdings": {
+    "MBG": {
+      "shares": 10,
+      "exchange": "IBIS",
+      "annual_dividend_per_share": null,
+      "dividend_ttm_per_share": 3.5,
+      "next_dividend_date": null
+    },
+    "AGN": {
+      "shares": 10,
+      "exchange": "AEB",
+      "annual_dividend_per_share": 0.84,
+      "dividend_ttm_per_share": 0.42,
+      "next_dividend_date": "2027-03-02"
+    },
+    "TDIV": {
+      "shares": 2,
+      "exchange": "AEB",
+      "annual_dividend_per_share": 1.79,
+      "dividend_ttm_per_share": 1.79,
+      "next_dividend_date": "2027-03-05"
+    },
+    "SHELL": {
+      "shares": 3.0049,
+      "exchange": "AEB",
+      "annual_dividend_per_share": 1.44,
+      "dividend_ttm_per_share": 1.42,
+      "next_dividend_date": "2027-02-17"
+    },
+    "SAN": {
+      "shares": 3,
+      "exchange": "BM",
+      "annual_dividend_per_share": 0.13,
+      "dividend_ttm_per_share": 0.25,
+      "next_dividend_date": "2027-10-27"
+    },
+    "KPN": {
+      "shares": 10,
+      "exchange": "AEB",
+      "annual_dividend_per_share": 0.32,
+      "dividend_ttm_per_share": 0.19,
+      "next_dividend_date": "2027-01-21"
+    },
+    "ENEL": {
+      "shares": 5,
+      "exchange": "BVME",
+      "annual_dividend_per_share": 0.5,
+      "dividend_ttm_per_share": 0.49,
+      "next_dividend_date": "2027-01-18"
+    },
+    "WDP": {
+      "shares": 3,
+      "exchange": "ENEXT.BE",
+      "annual_dividend_per_share": 2.58,
+      "dividend_ttm_per_share": 1.23,
+      "next_dividend_date": "2027-04-29"
+    },
+    "ECMPA": {
+      "shares": 4,
+      "exchange": "AEB",
+      "annual_dividend_per_share": 1.83,
+      "dividend_ttm_per_share": 1.83,
+      "next_dividend_date": "2027-01-05"
+    },
+    "SU": {
+      "shares": 0.7,
+      "exchange": "SBF",
+      "annual_dividend_per_share": 4.2,
+      "dividend_ttm_per_share": 4.2,
+      "next_dividend_date": "2027-05-07"
+    },
+    "MELE": {
+      "shares": 18,
+      "exchange": "ENEXT.BE",
+      "annual_dividend_per_share": 3.7,
+      "dividend_ttm_per_share": 3.7,
+      "next_dividend_date": "2027-05-17"
+    }
+  },
+  "notes": [
+    "Dividendbedragen en datums zijn overgenomen uit de aangeleverde screenshots; niet onafhankelijk gecontroleerd.",
+    "MBG heeft in de screenshot geen volgende dividenddatum of Annual Div-waarde.",
+    "SHELL.1RT is niet opgenomen: dit lijkt een rechten-/corporate-actionpositie en toont geen dividendgegevens."
+  ]
+}
