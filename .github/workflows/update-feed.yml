@@ -38,15 +38,28 @@ jobs:
           ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
         run: python build_feed.py
 
-      # 5. Alle uitvoerbestanden opslaan
+      # 5. Controleren welke bestanden zijn aangemaakt
+      - name: Check generated files
+        run: |
+          echo "Inhoud van docs:"
+          ls -lah docs/ || true
+
+          echo "Dividendkalender:"
+          test -f docs/dividend.ics && echo "Gevonden" || echo "ONTBREEKT"
+
+          echo "Koerswaarschuwingen JSON:"
+          test -f docs/price-alerts.json && echo "Gevonden" || echo "Nog niet aangemaakt"
+
+          echo "Koerswaarschuwingen ICS:"
+          test -f docs/price-alerts.ics && echo "Gevonden" || echo "Nog niet aangemaakt"
+
+      # 6. Bestanden opslaan in GitHub
       - name: Commit updated calendar and price alerts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add docs/dividend.ics
-          git add docs/price-alerts.json
-          git add docs/price-alerts.ics
+          git add -A docs/
 
           if ! git diff --cached --quiet; then
             git commit -m "Update dividend calendar and price alerts"
