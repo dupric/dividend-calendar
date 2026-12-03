@@ -147,7 +147,7 @@ def add_ics_event(lines, uid, event_date, summary, description, stamp):
 
 events = []
 event_uids = set()
-counts = {"official": 0, "estimated": 0, "watchlist": 0}
+counts = {"official": 0, "api": 0, "estimated": 0, "watchlist": 0}
 
 
 def add_event(ticker, shares, event_date, event_type, currency, source,
@@ -170,6 +170,10 @@ def add_event(ticker, shares, event_date, event_type, currency, source,
         status_text = "official"
         marker = "🟢 OFFICIEEL"
         counts["official"] += 1
+    elif str(status).lower() == "api":
+        status_text = "api"
+        marker = "🔷 API-DATA"
+        counts["api"] += 1
     else:
         status_text = "estimated"
         marker = "🟠 GESCHAT"
@@ -204,7 +208,7 @@ def add_event(ticker, shares, event_date, event_type, currency, source,
     })
 
 
-def get_fmp_dividend_events(ticker, shares):
+def get_fmp_dividend_events(ticker, shares, watchlist_item=False):
     if not FMP_API_KEY:
         return False
 
@@ -228,11 +232,13 @@ def get_fmp_dividend_events(ticker, shares):
 
             if future_date(ex_date):
                 add_event(ticker, shares, ex_date, "ex-dividend date",
-                          "USD", "Financial Modeling Prep", amount)
+                          "USD", "Financial Modeling Prep", amount, "api",
+                          watchlist_item=watchlist_item)
                 found = True
             if future_date(pay_date):
                 add_event(ticker, shares, pay_date, "expected dividend payment",
-                          "USD", "Financial Modeling Prep", amount)
+                          "USD", "Financial Modeling Prep", amount, "api",
+                          watchlist_item=watchlist_item)
                 found = True
         return found
     except Exception as error:
@@ -240,7 +246,7 @@ def get_fmp_dividend_events(ticker, shares):
         return False
 
 
-def get_alpha_vantage_events(ticker, shares):
+def get_alpha_vantage_events(ticker, shares, watchlist_item=False):
     if not AV_API_KEY:
         return False
 
@@ -269,11 +275,13 @@ def get_alpha_vantage_events(ticker, shares):
 
             if future_date(ex_date):
                 add_event(ticker, shares, ex_date, "ex-dividend date",
-                          "USD", "Alpha Vantage", amount)
+                          "USD", "Alpha Vantage", amount, "api",
+                          watchlist_item=watchlist_item)
                 found = True
             if future_date(pay_date):
                 add_event(ticker, shares, pay_date, "expected dividend payment",
-                          "USD", "Alpha Vantage", amount)
+                          "USD", "Alpha Vantage", amount, "api",
+                          watchlist_item=watchlist_item)
                 found = True
 
         time.sleep(1.2)
@@ -401,21 +409,24 @@ def build_dividend_calendar():
     watchlist = portfolio.get("watchlist", [])
 
     all_holdings = dict(holdings)
-    for ticker in watchlist:
+    watchlist_set = set(watchlist) if portfolio.get("include_watchlist", True) else set()
+    for ticker in watchlist_set:
         all_holdings.setdefault(ticker, 0)
 
     successful_us = 0
     for ticker, shares in all_holdings.items():
         if ticker.endswith(".MX") or ticker in REGIONAL_TICKERS:
             continue
-        if safe_amount(shares) == 0:
-            continue
 
-        print(f"\nCHECK TICKER: {ticker}")
-        found = get_fmp_dividend_events(ticker, shares)
+        # Watchlist-aandelen hebben 0 stuks, maar hun dividenddatums
+        # moeten wel in de kalender komen. Het verwachte bedrag blijft onbekend.
+        is_watchlist = ticker in watchlist_set and ticker not in holdings
+
+        print(f"\\nCHECK TICKER: {ticker}")
+        found = get_fmp_dividend_events(ticker, shares, is_watchlist)
         if not found:
             print(f"FMP geen toekomstige events: {ticker}")
-            found = get_alpha_vantage_events(ticker, shares)
+            found = get_alpha_vantage_events(ticker, shares, is_watchlist)
         if found:
             successful_us += 1
         else:
@@ -460,6 +471,7 @@ def build_dividend_calendar():
     print(f"Watchlist tickers: {len(watchlist)}")
     print(f"Succesvolle Amerikaanse tickers: {successful_us}")
     print(f"Officiële events: {counts['official']}")
+    print(f"API-events: {counts['api']}")
     print(f"Geschatte events: {counts['estimated']}")
     print(f"Watchlist events: {counts['watchlist']}")
     print(f"Totaal agenda-events: {len(events)}")
