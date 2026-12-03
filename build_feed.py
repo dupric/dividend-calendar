@@ -58,6 +58,40 @@ FMP_SYMBOLS = {
 }
 
 
+# Afzonderlijke Yahoo Finance-symbolen; FMP-symbolen blijven hierboven staan.
+YAHOO_SYMBOLS = {
+    "MBG": "MBG.DE",
+    "AGN": "AGN.AS",
+    "TDIV": "TDIV.AS",
+    "SHELL": "SHELL.AS",
+    "SAN": "SAN.MC",
+    "KPN": "KPN.AS",
+    "ENEL": "ENEL.MI",
+    "WDP": "WDP.BR",
+    "ECMPA": "ECMPA.AS",
+    "SU": "SU.PA",
+    "MELE": "MELE.BR",
+    "9432": "9432.T",
+    "WALMEX.MX": "WALMEX.MX",
+    "GFNORTEO.MX": "GFNORTEO.MX",
+    "BBAJIOO.MX": "BBAJIOO.MX",
+    "BIMBOA.MX": "BIMBOA.MX",
+    "ARA.MX": "ARA.MX",
+    "BOLSAA.MX": "BOLSAA.MX",
+    "FEMSAUBD.MX": "FEMSAUBD.MX",
+    "FMTY14.MX": "FMTY14.MX",
+    "DANHOS13.MX": "DANHOS13.MX"
+}
+
+CURRENCY_ALIASES = {
+    "US$": "USD",
+    "$": "USD",
+    "€": "EUR",
+    "¥": "JPY",
+    "MX$": "MXN"
+}
+
+
 # --------------------------------------------------
 # HULPFUNCTIES
 # --------------------------------------------------
@@ -485,6 +519,28 @@ def build_dividend_calendar():
 # KOERSOPHALEN VIA YAHOO FINANCE
 # --------------------------------------------------
 
+def normalize_currency(value):
+    """Normaliseert valutacodes voor een veilige vergelijking."""
+    if value is None:
+        return None
+    text = str(value).strip().upper()
+    text = CURRENCY_ALIASES.get(text, text)
+    return text if len(text) == 3 and text.isalpha() else None
+
+
+def get_yahoo_currency(yahoo_symbol):
+    """
+    Haalt de handelsvaluta op via Yahoo Finance.
+    None betekent dat de valuta niet betrouwbaar kon worden vastgesteld.
+    """
+    try:
+        fast_info = yf.Ticker(yahoo_symbol).fast_info
+        return normalize_currency(fast_info.get("currency"))
+    except Exception as error:
+        print(f"YAHOO VALUTA NIET BESCHIKBAAR ({yahoo_symbol}): {error}")
+        return None
+
+
 def get_yahoo_quote(ticker, yahoo_symbol):
     """
     Haalt ongeveer één jaar koershistorie op via Yahoo Finance.
@@ -557,12 +613,15 @@ def get_yahoo_quote(ticker, yahoo_symbol):
             else str(last_index)
         )
 
+        yahoo_currency = get_yahoo_currency(yahoo_symbol)
+
         return {
             "price": price,
             "yearLow": year_low,
             "yearHigh": year_high,
             "timestamp": timestamp,
-            "symbol": yahoo_symbol
+            "symbol": yahoo_symbol,
+            "currency": yahoo_currency
         }
 
     except Exception as error:
@@ -594,7 +653,7 @@ def build_price_alerts():
         print("Koersbron: Yahoo Finance")
 
         for ticker, details in cost_holdings.items():
-            yahoo_symbol = FMP_SYMBOLS.get(ticker, ticker)
+            yahoo_symbol = YAHOO_SYMBOLS.get(ticker, ticker)
             currency = details.get("currency", "Onbekend")
             average_cost = safe_amount(details.get("average_cost"))
 
@@ -617,6 +676,8 @@ def build_price_alerts():
             price = safe_amount(quote.get("price"))
             year_low = safe_amount(quote.get("yearLow"))
             year_high = safe_amount(quote.get("yearHigh"))
+            yahoo_currency = normalize_currency(quote.get("currency"))
+            cost_currency = normalize_currency(currency)
 
             if average_cost is None or average_cost <= 0 or price is None or price <= 0:
                 unavailable.append(ticker)
@@ -633,6 +694,33 @@ def build_price_alerts():
                 })
                 continue
 
+            # Vergelijk uitsluitend als beide valuta's bekend en gelijk zijn.
+            if not yahoo_currency or not cost_currency or yahoo_currency != cost_currency:
+                unavailable.append(ticker)
+                reason = (
+                    "currency_unknown"
+                    if not yahoo_currency or not cost_currency
+                    else "currency_mismatch"
+                )
+                print(
+                    f"VALUTA NIET VEILIG TE VERGELIJKEN: {ticker} | "
+                    f"aankoopvaluta={currency} | "
+                    f"Yahoo-valuta={yahoo_currency or 'onbekend'}"
+                )
+                results.append({
+                    "ticker": ticker,
+                    "yahoo_symbol": yahoo_symbol,
+                    "currency": currency,
+                    "yahoo_currency": yahoo_currency,
+                    "average_cost": average_cost,
+                    "current_price": price,
+                    "year_low": year_low,
+                    "year_high": year_high,
+                    "quote_timestamp": quote.get("timestamp"),
+                    "status": reason
+                })
+                continue
+
             difference = price - average_cost
             difference_percent = difference / average_cost * 100
             low_distance_percent = (
@@ -644,6 +732,7 @@ def build_price_alerts():
                 "ticker": ticker,
                 "yahoo_symbol": yahoo_symbol,
                 "currency": currency,
+                "yahoo_currency": yahoo_currency,
                 "average_cost": average_cost,
                 "current_price": price,
                 "year_low": year_low,
@@ -660,7 +749,7 @@ def build_price_alerts():
             })
 
             print(
-                f"{ticker}: koers {price:.4f} {currency} | "
+                f"{ticker}: koers {price:.4f} {yahoo_currency} | "
                 f"gem. aankoop {average_cost:.4f} {currency} | "
                 f"52-weeks laag {year_low if year_low is not None else 'onbekend'}"
             )
@@ -696,6 +785,7 @@ def build_price_alerts():
         "checked_at": checked_at,
         "near_52_week_low_threshold_percent": PRICE_NEAR_LOW_PERCENT,
         "price_source": "Yahoo Finance",
+        "currency_check": "Only matching, verified currencies are compared",
         "status": "partial" if unavailable else "ok",
         "unavailable_tickers": unavailable,
         "results": results,
