@@ -1,5 +1,4 @@
 
-
 {
   "currency": "MXN",
   "holdings": {
@@ -16,7 +15,6 @@
   "events": [
     {
       "ticker": "WALMEX",
-      "shares": 19,
       "dividend_per_share": 0.58,
       "currency": "MXN",
       "ex_date": "2026-12-08",
@@ -27,7 +25,6 @@
     },
     {
       "ticker": "GFNORTEO",
-      "shares": 2,
       "dividend_per_share": 4.1796464601643,
       "currency": "MXN",
       "ex_date": "2026-12-09",
@@ -35,6 +32,76 @@
       "payment_date": "2026-12-10",
       "payment_date_status": "official",
       "source": "BMV"
+    },
+    {
+      "ticker": "BBAJIOO",
+      "dividend_per_share": 1.91,
+      "currency": "MXN",
+      "ex_date": "2027-05-07",
+      "ex_date_status": "estimated",
+      "payment_date": "2027-05-10",
+      "payment_date_status": "estimated",
+      "source": "Historical dividend pattern - estimate"
+    },
+    {
+      "ticker": "BIMBOA",
+      "dividend_per_share": 1.075,
+      "currency": "MXN",
+      "ex_date": "2027-05-17",
+      "ex_date_status": "estimated",
+      "payment_date": "2027-05-18",
+      "payment_date_status": "estimated",
+      "source": "Historical dividend pattern - estimate"
+    },
+    {
+      "ticker": "ARA",
+      "dividend_per_share": 0.1647,
+      "currency": "MXN",
+      "ex_date": "2027-07-20",
+      "ex_date_status": "estimated",
+      "payment_date": "2027-07-21",
+      "payment_date_status": "estimated",
+      "source": "Historical dividend pattern - estimate"
+    },
+    {
+      "ticker": "BOLSAA",
+      "dividend_per_share": 2.05,
+      "currency": "MXN",
+      "ex_date": "2027-05-07",
+      "ex_date_status": "estimated",
+      "payment_date": "2027-05-10",
+      "payment_date_status": "estimated",
+      "source": "Historical dividend pattern - estimate"
+    },
+    {
+      "ticker": "FEMSAUBD",
+      "dividend_per_share": 3.202925,
+      "currency": "MXN",
+      "ex_date": "2027-01-13",
+      "ex_date_status": "estimated",
+      "payment_date": "2027-01-14",
+      "payment_date_status": "official",
+      "source": "FEMSA shareholder announcement"
+    },
+    {
+      "ticker": "FMTY14",
+      "dividend_per_share": 0.0669,
+      "currency": "MXN",
+      "ex_date": "2026-12-24",
+      "ex_date_status": "estimated",
+      "payment_date": "2026-12-28",
+      "payment_date_status": "estimated",
+      "source": "Historical monthly distribution - estimate"
+    },
+    {
+      "ticker": "DANHOS13",
+      "dividend_per_share": 0.45,
+      "currency": "MXN",
+      "ex_date": "2027-03-11",
+      "ex_date_status": "estimated",
+      "payment_date": "2027-03-12",
+      "payment_date_status": "estimated",
+      "source": "Historical quarterly distribution - estimate"
     }
   ]
 }
