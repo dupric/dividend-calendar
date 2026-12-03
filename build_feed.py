@@ -7,7 +7,6 @@ import requests
 from datetime import date, timedelta, datetime, timezone
 from pathlib import Path
 
-
 # --------------------------------------------------
 # INSTELLINGEN
 # --------------------------------------------------
@@ -19,9 +18,9 @@ if not FMP_API_KEY:
     raise SystemExit("Missing FMP_API_KEY GitHub secret")
 
 if not AV_API_KEY:
-    raise SystemExit("Missing ALPHA_VANTAGE_API_KEY GitHub secret")
+    raise SystemExit("Missing ALPHA_VANTAGE_API_KEY")
 
-cfg = json.loads(Path("portfolio.json").read_text())
+cfg = json.loads(Path("portfolio.json").read_text(encoding="utf-8"))
 
 holdings = dict(cfg["holdings"])
 
@@ -37,17 +36,16 @@ event_uids = set()
 errors = []
 empty_tickers = []
 successful_tickers = 0
+mexico_events_count = 0
 
-# Alpha Vantage kan maximaal 25 gratis aanvragen per dag toestaan.
 av_blocked = False
 
 
 # --------------------------------------------------
-# VALUTA PER AANDEEL
+# VALUTA
 # --------------------------------------------------
 
 def currency_for_ticker(ticker):
-
     if ticker.upper().endswith(".MX"):
         return "MXN"
 
@@ -55,11 +53,10 @@ def currency_for_ticker(ticker):
 
 
 # --------------------------------------------------
-# DATUM EN BEDRAG VEILIG INLEZEN
+# DATUM EN BEDRAG
 # --------------------------------------------------
 
 def safe_date(value):
-
     if value is None:
         return None
 
@@ -70,17 +67,14 @@ def safe_date(value):
 
     try:
         return date.fromisoformat(value[:10])
-
     except (ValueError, TypeError):
         print(f"SKIPPED INVALID DATE: {value}")
         return None
 
 
 def safe_amount(value):
-
     try:
         return float(value or 0)
-
     except (ValueError, TypeError):
         return 0.0
 
@@ -90,7 +84,6 @@ def safe_amount(value):
 # --------------------------------------------------
 
 def ics_escape(value):
-
     return (
         str(value)
         .replace("\\", "\\\\")
@@ -101,9 +94,8 @@ def ics_escape(value):
 
 
 def add_event(uid, day, summary, description):
-
     if uid in event_uids:
-        return
+        return False
 
     event_uids.add(uid)
 
@@ -117,26 +109,24 @@ def add_event(uid, day, summary, description):
         "END:VEVENT"
     ])
 
+    return True
+
 
 # --------------------------------------------------
-# GEGEVENS OMZETTEN NAAR KALENDEREVENEMENTEN
+# AMERIKAANSE DIVIDENDEN VERWERKEN
 # --------------------------------------------------
 
 def add_dividend_records(ticker, shares, rows, source):
-
     events_before = len(event_uids)
     currency = currency_for_ticker(ticker)
 
     for row in rows:
 
         if source == "FMP":
-
             ex_date = row.get("date")
             pay_date = row.get("paymentDate")
             amount = safe_amount(row.get("dividend"))
-
         else:
-
             ex_date = row.get("ex_dividend_date")
             pay_date = row.get("payment_date")
             amount = safe_amount(row.get("amount"))
@@ -146,48 +136,40 @@ def add_dividend_records(ticker, shares, rows, source):
 
         gross = shares * amount
 
-        # Ex-dividenddatum
         ex_day = safe_date(ex_date)
 
         if ex_day and start <= ex_day <= end:
-
             add_event(
                 f"{ticker}-{ex_day}-ex@dividend-calendar",
                 ex_day,
                 f"{ticker}: ex-dividend",
                 f"Shares: {shares}; "
                 f"dividend/share: {amount:.6f}; "
-                f"estimated gross: {gross:.2f} "
-                f"{currency}. "
+                f"estimated gross: {gross:.2f} {currency}; "
                 f"Source: {source}."
             )
 
-        # Verwachte betaaldatum
         pay_day = safe_date(pay_date)
 
         if pay_day and start <= pay_day <= end:
-
             add_event(
                 f"{ticker}-{pay_day}-pay@dividend-calendar",
                 pay_day,
                 f"{ticker}: expected dividend payment",
                 f"Shares: {shares}; "
                 f"dividend/share: {amount:.6f}; "
-                f"estimated gross: {gross:.2f} "
-                f"{currency}. "
-                f"Source: {source}. "
-                f"Verify payment date with broker."
+                f"estimated gross: {gross:.2f} {currency}; "
+                f"Source: {source}. Verify with broker."
             )
 
     return len(event_uids) - events_before
 
 
 # --------------------------------------------------
-# BRON 1: FINANCIAL MODELING PREP
+# FMP
 # --------------------------------------------------
 
 def get_fmp_dividends(ticker):
-
     response = requests.get(
         "https://financialmodelingprep.com/stable/dividends",
         params={
@@ -198,11 +180,9 @@ def get_fmp_dividends(ticker):
     )
 
     response.raise_for_status()
-
     rows = response.json()
 
     if not isinstance(rows, list):
-
         raise ValueError(
             f"Unexpected FMP response: {str(rows)[:200]}"
         )
@@ -211,11 +191,10 @@ def get_fmp_dividends(ticker):
 
 
 # --------------------------------------------------
-# BRON 2: ALPHA VANTAGE
+# ALPHA VANTAGE
 # --------------------------------------------------
 
 def get_alpha_vantage_dividends(ticker):
-
     time.sleep(1.2)
 
     response = requests.get(
@@ -229,27 +208,22 @@ def get_alpha_vantage_dividends(ticker):
     )
 
     response.raise_for_status()
-
     data = response.json()
 
     if not isinstance(data, dict):
-
         raise ValueError("Unexpected Alpha Vantage response")
 
     if "Error Message" in data:
-
         raise ValueError(data["Error Message"])
 
     if "Note" in data or "Information" in data:
-
-        message = data.get("Note") or data.get("Information")
-
-        raise ValueError(str(message))
+        raise ValueError(
+            data.get("Note") or data.get("Information")
+        )
 
     rows = data.get("data")
 
     if not isinstance(rows, list):
-
         raise ValueError(
             f"No dividend data returned: {str(data)[:200]}"
         )
@@ -258,103 +232,68 @@ def get_alpha_vantage_dividends(ticker):
 
 
 # --------------------------------------------------
-# DIVIDENDEN OPHALEN
+# AMERIKAANSE AANDELEN OPHALEN
 # --------------------------------------------------
 
 for ticker, shares in holdings.items():
 
     print(f"\nCHECK TICKER: {ticker}")
 
+    # Mexicaanse aandelen worden apart verwerkt.
+    if ticker.upper().endswith(".MX"):
+        print(f"MEXICO: handled through mexico_dividends.json")
+        continue
+
     ticker_events = 0
     fmp_error = None
 
-    currency = currency_for_ticker(ticker)
+    print(f"Currency: {currency_for_ticker(ticker)}")
 
-    print(f"Currency: {currency}")
-
-    # Eerst FMP proberen
     try:
-
         fmp_rows = get_fmp_dividends(ticker)
 
-        print(
-            f"FMP: {ticker} - "
-            f"{len(fmp_rows)} records"
-        )
+        print(f"FMP: {ticker} - {len(fmp_rows)} records")
 
         ticker_events = add_dividend_records(
-            ticker,
-            shares,
-            fmp_rows,
-            "FMP"
+            ticker, shares, fmp_rows, "FMP"
         )
 
         if ticker_events > 0:
-
-            print(
-                f"SUCCESS: {ticker} via FMP - "
-                f"{ticker_events} events"
-            )
+            print(f"SUCCESS: {ticker} via FMP")
 
     except Exception as exc:
-
         fmp_error = str(exc)
-
-        print(
-            f"FMP WARNING: {ticker}: {fmp_error}"
-        )
-
-    # Alpha Vantage proberen als FMP geen
-    # toekomstige kalendergebeurtenissen oplevert.
+        print(f"FMP WARNING: {ticker}: {fmp_error}")
 
     if ticker_events == 0:
 
         if av_blocked:
-
-            print(
-                f"SKIPPED ALPHA VANTAGE: {ticker} - "
-                "daily API limit reached"
-            )
-
+            print(f"SKIPPED ALPHA VANTAGE: {ticker}")
             errors.append(
-                f"{ticker}: Alpha Vantage skipped "
-                "because daily API limit was reached"
+                f"{ticker}: Alpha Vantage daily limit reached"
             )
 
         else:
-
             print(f"Trying Alpha Vantage for {ticker}")
 
             try:
-
                 av_rows = get_alpha_vantage_dividends(ticker)
 
                 print(
-                    f"ALPHA VANTAGE: {ticker} - "
-                    f"{len(av_rows)} records"
+                    f"ALPHA VANTAGE: {ticker} - {len(av_rows)} records"
                 )
 
                 ticker_events = add_dividend_records(
-                    ticker,
-                    shares,
-                    av_rows,
-                    "Alpha Vantage"
+                    ticker, shares, av_rows, "Alpha Vantage"
                 )
 
                 if ticker_events > 0:
-
-                    print(
-                        f"SUCCESS: {ticker} via Alpha Vantage - "
-                        f"{ticker_events} events"
-                    )
-
+                    print(f"SUCCESS: {ticker} via Alpha Vantage")
                 else:
-
                     print(f"NO FUTURE EVENTS: {ticker}")
                     empty_tickers.append(ticker)
 
             except Exception as exc:
-
                 error_message = str(exc)
 
                 errors.append(
@@ -362,13 +301,8 @@ for ticker, shares in holdings.items():
                     f"Alpha Vantage: {error_message}"
                 )
 
-                print(
-                    f"WARNING: Both sources failed for "
-                    f"{ticker}: {error_message}"
-                )
+                print(f"WARNING: {ticker}: {error_message}")
 
-                # Stop verdere AV-aanvragen als de
-                # gratis dagelijkse limiet is bereikt.
                 lower_error = error_message.lower()
 
                 if any(word in lower_error for word in (
@@ -379,16 +313,78 @@ for ticker, shares in holdings.items():
                     "limit of 25",
                     "standard api rate limit"
                 )):
-
                     av_blocked = True
-
-                    print(
-                        "ALPHA VANTAGE DAILY LIMIT DETECTED. "
-                        "Further AV requests stopped."
-                    )
+                    print("ALPHA VANTAGE DAILY LIMIT DETECTED")
 
     if ticker_events > 0:
         successful_tickers += 1
+
+
+# --------------------------------------------------
+# MEXICAANSE DIVIDENDEN INLEZEN
+# --------------------------------------------------
+
+mexico_file = Path("mexico_dividends.json")
+
+if not mexico_file.exists():
+    raise SystemExit(
+        "ERROR: mexico_dividends.json not found"
+    )
+
+mexico_cfg = json.loads(
+    mexico_file.read_text(encoding="utf-8")
+)
+
+for event in mexico_cfg.get("events", []):
+
+    ticker = event["ticker"]
+    shares = safe_amount(event["shares"])
+    amount = safe_amount(event["dividend_per_share"])
+    currency = event.get("currency", "MXN")
+
+    if shares <= 0 or amount <= 0:
+        continue
+
+    gross = shares * amount
+
+    ex_day = safe_date(event.get("ex_date"))
+    pay_day = safe_date(event.get("payment_date"))
+
+    print(f"\nMEXICO TICKER: {ticker}")
+
+    if ex_day and start <= ex_day <= end:
+
+        added = add_event(
+            f"{ticker}-{ex_day}-ex-mx@dividend-calendar",
+            ex_day,
+            f"{ticker}: ex-dividend",
+            f"Shares: {shares}; "
+            f"dividend/share: {amount:.6f}; "
+            f"estimated gross: {gross:.2f} {currency}; "
+            f"Date status: {event.get('ex_date_status', 'unverified')}; "
+            f"Source: {event.get('source', 'unverified')}."
+        )
+
+        if added:
+            mexico_events_count += 1
+
+    if pay_day and start <= pay_day <= end:
+
+        added = add_event(
+            f"{ticker}-{pay_day}-pay-mx@dividend-calendar",
+            pay_day,
+            f"{ticker}: expected dividend payment",
+            f"Shares: {shares}; "
+            f"dividend/share: {amount:.6f}; "
+            f"estimated gross: {gross:.2f} {currency}; "
+            f"Date status: {event.get('payment_date_status', 'unverified')}; "
+            f"Source: {event.get('source', 'unverified')}."
+        )
+
+        if added:
+            mexico_events_count += 1
+
+print(f"\nMexican calendar events added: {mexico_events_count}")
 
 
 # --------------------------------------------------
@@ -396,12 +392,10 @@ for ticker, shares in holdings.items():
 # --------------------------------------------------
 
 if not all_events:
-
     raise SystemExit(
         "No dividend events returned. "
         "Existing calendar was not overwritten."
     )
-
 
 calendar = [
     "BEGIN:VCALENDAR",
@@ -410,7 +404,6 @@ calendar = [
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH"
 ] + all_events + ["END:VCALENDAR"]
-
 
 Path("docs").mkdir(parents=True, exist_ok=True)
 
@@ -430,20 +423,15 @@ print("--------------------------------")
 
 print(f"Tickers checked: {len(holdings)}")
 print(f"Tickers with future events: {successful_tickers}")
+print(f"Mexican calendar events: {mexico_events_count}")
 print(f"Tickers without future events: {empty_tickers}")
 print(f"Calendar events: {len(all_events) // 7}")
 
 if av_blocked:
-
-    print(
-        "\nWARNING: Alpha Vantage daily limit reached. "
-        "Some tickers were skipped."
-    )
+    print("WARNING: Alpha Vantage daily limit reached.")
 
 if errors:
-
     print("\nWARNING: Some tickers could not be refreshed:")
-
     for error in errors:
         print(error)
 
