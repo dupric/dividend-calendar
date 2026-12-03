@@ -1,4 +1,3 @@
-
 import json
 import os
 import time
@@ -19,7 +18,13 @@ MEXICO_FILE = Path("mexico_dividends.json")
 EUROPE_FILE = Path("european_dividends.json")
 JAPAN_FILE = Path("japan_dividends.json")
 
+AVERAGE_COSTS_FILE = Path("average_costs.json")
+
 OUTPUT_FILE = Path("docs/dividend.ics")
+PRICE_ALERTS_JSON = Path("docs/price-alerts.json")
+PRICE_ALERTS_ICS = Path("docs/price-alerts.ics")
+
+PRICE_NEAR_LOW_PERCENT = 5.0
 
 TODAY = date.today()
 END_DATE = TODAY + timedelta(days=400)
@@ -140,7 +145,6 @@ def update_mbg_from_api(europe_file):
             print("MBG: bestaande schatting behouden.")
             return
 
-        # Eerstvolgende toekomstige betaaldatum
         event = min(
             candidates,
             key=lambda item: item["payment_date"]
@@ -154,8 +158,10 @@ def update_mbg_from_api(europe_file):
 
         mbg = data["holdings"]["MBG"]
 
-        # API-bedrag is het bedrag per uitkering.
-        mbg["annual_dividend_per_share"] = event["dividend"]
+        # Dit veld bevat het bedrag van de gevonden uitkering.
+        # De regionale kalender gebruikt api_dividend_per_share
+        # wanneer api_status gelijk is aan API.
+        mbg["api_dividend_per_share"] = event["dividend"]
         mbg["next_dividend_date"] = (
             event["payment_date"].isoformat()
         )
@@ -621,24 +627,29 @@ def load_regional_dividends(path, default_currency):
             ticker, 1
         )
 
-        # MBG API-bedrag is al per uitkering.
+        api_dividend = None
         if (
             ticker == "MBG"
             and details.get("api_status") == "API"
         ):
-            frequency = 1
+            api_dividend = safe_amount(
+                details.get("api_dividend_per_share")
+            )
 
-        estimated_per_share = None
-        estimated_total = None
-
-        if annual_dividend is not None:
+        if api_dividend is not None:
+            estimated_per_share = api_dividend
+        elif annual_dividend is not None:
             estimated_per_share = (
                 annual_dividend / frequency
             )
+        else:
+            estimated_per_share = None
 
-            estimated_total = (
-                estimated_per_share * shares
-            )
+        estimated_total = (
+            estimated_per_share * shares
+            if estimated_per_share is not None
+            else None
+        )
 
         if estimated_per_share is not None:
 
@@ -698,7 +709,6 @@ def load_regional_dividends(path, default_currency):
 # EUROPESE EN JAPANSE BESTANDEN
 # --------------------------------------------------
 
-# Eerst MBG controleren en Europees JSON-bestand bijwerken.
 update_mbg_from_api(EUROPE_FILE)
 
 load_regional_dividends(
@@ -713,7 +723,349 @@ load_regional_dividends(
 
 
 # --------------------------------------------------
-# ICS GENEREREN
+# KOERSBEWAKING - AANKOOPPRIJS EN 52-WEEKS LAAG
+# --------------------------------------------------
+
+# Let op: FMP-tickers kunnen per beurs en API-abonnement verschillen.
+# Pas deze mapping aan als de FMP API een andere ticker vereist.
+FMP_SYMBOLS = {
+    "MBG": "MBG.DE",
+    "AGN": "AGN.AS",
+    "TDIV": "TDIV.AS",
+    "SHELL": "SHELL.AS",
+    "SAN": "SAN.MC",
+    "KPN": "KPN.AS",
+    "ENEL": "ENEL.MI",
+    "WDP": "WDP.BR",
+    "ECMPA": "ECMPA.AS",
+    "SU": "SU.PA",
+    "MELE": "MELE.BR",
+    "9432": "9432.T"
+}
+
+
+def get_fmp_quotes(symbols):
+    """Haal koersen in kleine batches op om URL-lengte te beperken."""
+
+    all_rows = []
+
+    if not FMP_API_KEY:
+        print("KOERSBEWAKING: FMP API key ontbreekt.")
+        return all_rows
+
+    # Batch-quote endpoint. Bij API-fout wordt geen oude koers
+    # als actuele koers gepresenteerd.
+    batch_size = 20
+
+    for start in range(0, len(symbols), batch_size):
+
+        batch = symbols[start:start + batch_size]
+
+        try:
+            response = requests.get(
+                "https://financialmodelingprep.com/stable/batch-quote",
+                params={
+                    "symbols": ",".join(batch),
+                    "apikey": FMP_API_KEY
+                },
+                timeout=TIMEOUT
+            )
+
+            response.raise_for_status()
+            rows = response.json()
+
+            if isinstance(rows, list):
+                all_rows.extend(rows)
+            else:
+                print(
+                    f"FMP QUOTE: ongeldig antwoord voor "
+                    f"{', '.join(batch)}"
+                )
+
+        except Exception as error:
+            print(
+                f"FMP QUOTE WARNING ({', '.join(batch)}): "
+                f"{error}"
+            )
+
+    return all_rows
+
+
+def check_price_alerts():
+
+    print("\n--------------------------------")
+    print("START KOERSBEWAKING")
+    print("--------------------------------")
+
+    if not FMP_API_KEY:
+        print("KOERSBEWAKING: FMP API key ontbreekt.")
+        return
+
+    cost_data = load_json(AVERAGE_COSTS_FILE)
+    cost_holdings = cost_data.get("holdings", {})
+
+    if not cost_holdings:
+        print("KOERSBEWAKING: geen aankoopprijzen gevonden.")
+        return
+
+    symbol_to_ticker = {
+        FMP_SYMBOLS.get(ticker, ticker): ticker
+        for ticker in cost_holdings
+    }
+
+    symbols = list(symbol_to_ticker.keys())
+
+    print(f"Aankoopprijzen gevonden: {len(cost_holdings)}")
+    print(f"FMP-symbolen: {len(symbols)}")
+
+    rows = get_fmp_quotes(symbols)
+
+    if not rows:
+        print(
+            "KOERSBEWAKING: geen koersen ontvangen. "
+            "Bestaande koersbestanden blijven behouden."
+        )
+        return
+
+    quotes = {}
+
+    for row in rows:
+        symbol = row.get("symbol")
+
+        if symbol in symbol_to_ticker:
+            quotes[symbol_to_ticker[symbol]] = row
+
+    results = []
+    alerts = []
+    checked_at = datetime.now(timezone.utc).isoformat()
+
+    for ticker, details in cost_holdings.items():
+
+        quote_symbol = FMP_SYMBOLS.get(ticker, ticker)
+        quote = quotes.get(ticker)
+
+        if not quote:
+            print(f"KOERS NIET BESCHIKBAAR: {ticker} ({quote_symbol})")
+            continue
+
+        average_cost = safe_amount(
+            details.get("average_cost")
+        )
+
+        price = safe_amount(
+            quote.get("price")
+        )
+
+        year_low = safe_amount(
+            quote.get("yearLow")
+        )
+
+        year_high = safe_amount(
+            quote.get("yearHigh")
+        )
+
+        currency = details.get("currency", "Onbekend")
+
+        if (
+            average_cost is None
+            or average_cost <= 0
+            or price is None
+            or price <= 0
+        ):
+            print(f"ONGELDIGE KOERS OF AANKOOPPRIJS: {ticker}")
+            continue
+
+        difference = price - average_cost
+        difference_percent = (
+            difference / average_cost
+        ) * 100
+
+        low_distance_percent = None
+
+        if year_low is not None and year_low > 0:
+            low_distance_percent = (
+                (price - year_low) / year_low
+            ) * 100
+
+        result = {
+            "ticker": ticker,
+            "fmp_symbol": quote_symbol,
+            "currency": currency,
+            "average_cost": average_cost,
+            "current_price": price,
+            "year_low": year_low,
+            "year_high": year_high,
+            "difference": round(difference, 4),
+            "difference_percent": round(
+                difference_percent, 2
+            ),
+            "distance_from_year_low_percent": (
+                round(low_distance_percent, 2)
+                if low_distance_percent is not None
+                else None
+            ),
+            "quote_timestamp": quote.get("timestamp"),
+            "checked_at": checked_at
+        }
+
+        results.append(result)
+
+        print(
+            f"{ticker}: koers {price:.4f} {currency} | "
+            f"gemiddelde aankoopprijs {average_cost:.4f} {currency} | "
+            f"52-weeks laag "
+            f"{year_low if year_low is not None else 'onbekend'}"
+        )
+
+        # Waarschuwing 1: actuele koers onder aankoopprijs.
+        if price < average_cost:
+
+            alerts.append({
+                "ticker": ticker,
+                "type": "below_average_cost",
+                "date": TODAY.isoformat(),
+                "price": price,
+                "average_cost": average_cost,
+                "currency": currency,
+                "difference_percent": round(
+                    difference_percent, 2
+                )
+            })
+
+        # Waarschuwing 2: koers binnen 5% boven 52-weeks laag.
+        if (
+            low_distance_percent is not None
+            and 0 <= low_distance_percent <= PRICE_NEAR_LOW_PERCENT
+        ):
+
+            alerts.append({
+                "ticker": ticker,
+                "type": "near_52_week_low",
+                "date": TODAY.isoformat(),
+                "price": price,
+                "year_low": year_low,
+                "currency": currency,
+                "distance_percent": round(
+                    low_distance_percent, 2
+                )
+            })
+
+    # Sla koersgegevens op.
+    PRICE_ALERTS_JSON.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    PRICE_ALERTS_JSON.write_text(
+        json.dumps(
+            {
+                "checked_at": checked_at,
+                "near_52_week_low_threshold_percent":
+                    PRICE_NEAR_LOW_PERCENT,
+                "results": results,
+                "alerts": alerts
+            },
+            indent=2,
+            ensure_ascii=False
+        ),
+        encoding="utf-8"
+    )
+
+    # Maak agenda met actieve waarschuwingen.
+    now_utc = datetime.now(
+        timezone.utc
+    ).strftime("%Y%m%dT%H%M%SZ")
+
+    ics_lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Price Alerts//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Koerswaarschuwingen",
+        "X-WR-TIMEZONE:America/Mexico_City"
+    ]
+
+    for alert in alerts:
+
+        ticker = alert["ticker"]
+        alert_type = alert["type"]
+
+        if alert_type == "below_average_cost":
+
+            summary = (
+                f"ROOD: {ticker} onder aankoopprijs"
+            )
+
+            description = (
+                f"Actuele koers: {alert['price']:.4f} "
+                f"{alert['currency']}\n"
+                f"Gemiddelde aankoopprijs: "
+                f"{alert['average_cost']:.4f} "
+                f"{alert['currency']}\n"
+                f"Verschil: "
+                f"{alert['difference_percent']:.2f}%"
+            )
+
+        else:
+
+            summary = (
+                f"ORANJE: {ticker} nabij 52-weeks laag"
+            )
+
+            description = (
+                f"Actuele koers: {alert['price']:.4f} "
+                f"{alert['currency']}\n"
+                f"52-weeks laag: {alert['year_low']:.4f} "
+                f"{alert['currency']}\n"
+                f"Boven 52-weeks laag: "
+                f"{alert['distance_percent']:.2f}%"
+            )
+
+        uid = (
+            f"{ticker}-{alert_type}"
+            "@price-alerts"
+        )
+
+        start_date = TODAY.strftime("%Y%m%d")
+        end_date = (
+            TODAY + timedelta(days=1)
+        ).strftime("%Y%m%d")
+
+        ics_lines.extend([
+            "BEGIN:VEVENT",
+            f"UID:{ics_escape(uid)}",
+            f"DTSTAMP:{now_utc}",
+            f"DTSTART;VALUE=DATE:{start_date}",
+            f"DTEND;VALUE=DATE:{end_date}",
+            f"SUMMARY:{ics_escape(summary)}",
+            f"DESCRIPTION:{ics_escape(description)}",
+            "END:VEVENT"
+        ])
+
+    ics_lines.append("END:VCALENDAR")
+
+    PRICE_ALERTS_ICS.write_text(
+        "\r\n".join(ics_lines) + "\r\n",
+        encoding="utf-8"
+    )
+
+    print("\nKOERSBEWAKING KLAAR")
+    print(f"Koersen opgehaald: {len(results)}")
+    print(f"Waarschuwingen: {len(alerts)}")
+    print(f"JSON: {PRICE_ALERTS_JSON}")
+    print(f"Agenda: {PRICE_ALERTS_ICS}")
+
+
+# --------------------------------------------------
+# KOERSBEWAKING UITVOEREN
+# --------------------------------------------------
+
+check_price_alerts()
+
+
+# --------------------------------------------------
+# ICS DIVIDENDKALENDER GENEREREN
 # --------------------------------------------------
 
 events.sort(
@@ -797,4 +1149,6 @@ print(
 )
 
 print(f"Totaal agenda-events: {len(events)}")
-print(f"Uitvoerbestand: {OUTPUT_FILE}")
+print(f"Dividend uitvoerbestand: {OUTPUT_FILE}")
+print(f"Koersgegevens: {PRICE_ALERTS_JSON}")
+print(f"Koersagenda: {PRICE_ALERTS_ICS}")
