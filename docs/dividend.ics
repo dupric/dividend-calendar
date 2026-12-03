@@ -3,221 +3,270 @@ VERSION:2.0
 PRODID:-//Dividend Calendar//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+X-WR-CALNAME:Dividend Calendar
+X-WR-TIMEZONE:America/Mexico_City
 BEGIN:VEVENT
-UID:JEPQ-2026-12-03-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20261203
-SUMMARY:JEPQ: WATCHLIST - dividend
-DESCRIPTION:Status: WATCHLIST - not owned\; Shares: 0.0\; Dividend/share: 0.640410\; Estimated gross: 0.00 USD\; Date status: estimated\; Source: Alpha Vantage
-END:VEVENT
-BEGIN:VEVENT
-UID:PFE-2026-12-07-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:PFE-2026-12-07-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261207
-SUMMARY:PFE: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 3.0\; Dividend/share: 0.430000\; Estimated gross: 1.29 USD\; Date status: estimated\; Source: Alpha Vantage
+DTEND;VALUE=DATE:20261208
+SUMMARY:🟠 GESCHAT | PFE: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 3.0\nDividend per aandeel: 0.4300 USD\nVerwacht bruto bedrag: 1.2900 USD\nValuta: USD\nBron: Financial Modeling Prep
 END:VEVENT
 BEGIN:VEVENT
-UID:WALMEX-2026-12-08-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:WALMEX-2026-12-08-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261208
-SUMMARY:WALMEX: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 19.0\; Dividend/share: 0.580000\; Estimated gross: 11.02 MXN\; Date status: estimated\; Source: BMV
+DTEND;VALUE=DATE:20261209
+SUMMARY:🟠 GESCHAT | WALMEX: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 19.0\nDividend per aandeel: 0.5800 MXN\nVerwacht bruto bedrag: 11.0200 MXN\nValuta: MXN\nBron: BMV
 END:VEVENT
 BEGIN:VEVENT
-UID:AGNC-2026-12-09-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:WALMEX-2026-12-09-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261209
-SUMMARY:AGNC: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 1.0254\; Dividend/share: 0.120000\; Estimated gross: 0.12 USD\; Date status: estimated\; Source: Alpha Vantage
+DTEND;VALUE=DATE:20261210
+SUMMARY:🟢 OFFICIEEL | WALMEX: expected dividend payment
+DESCRIPTION:Status: official\nAantal aandelen: 19.0\nDividend per aandeel: 0.5800 MXN\nVerwacht bruto bedrag: 11.0200 MXN\nValuta: MXN\nBron: BMV
 END:VEVENT
 BEGIN:VEVENT
-UID:WALMEX-2026-12-09-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:GFNORTEO-2026-12-09-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261209
-SUMMARY:WALMEX: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 19.0\; Dividend/share: 0.580000\; Estimated gross: 11.02 MXN\; Date status: official\; Source: BMV
+DTEND;VALUE=DATE:20261210
+SUMMARY:🟠 GESCHAT | GFNORTEO: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 2.0\nDividend per aandeel: 4.1796 MXN\nVerwacht bruto bedrag: 8.3593 MXN\nValuta: MXN\nBron: BMV
 END:VEVENT
 BEGIN:VEVENT
-UID:GFNORTEO-2026-12-09-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20261209
-SUMMARY:GFNORTEO: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 2.0\; Dividend/share: 4.179646\; Estimated gross: 8.36 MXN\; Date status: estimated\; Source: BMV
-END:VEVENT
-BEGIN:VEVENT
-UID:ROL-2026-12-10-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:GFNORTEO-2026-12-10-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261210
-SUMMARY:ROL: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 4.4729\; Dividend/share: 0.200000\; Estimated gross: 0.89 USD\; Date status: estimated\; Source: Alpha Vantage
+DTEND;VALUE=DATE:20261211
+SUMMARY:🟢 OFFICIEEL | GFNORTEO: expected dividend payment
+DESCRIPTION:Status: official\nAantal aandelen: 2.0\nDividend per aandeel: 4.1796 MXN\nVerwacht bruto bedrag: 8.3593 MXN\nValuta: MXN\nBron: BMV
 END:VEVENT
 BEGIN:VEVENT
-UID:GFNORTEO-2026-12-10-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20261210
-SUMMARY:GFNORTEO: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 2.0\; Dividend/share: 4.179646\; Estimated gross: 8.36 MXN\; Date status: official\; Source: BMV
-END:VEVENT
-BEGIN:VEVENT
-UID:KO-2026-12-15-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:KO-2026-12-15-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261215
-SUMMARY:KO: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 1.0055\; Dividend/share: 0.530000\; Estimated gross: 0.53 USD\; Date status: estimated\; Source: Alpha Vantage
+DTEND;VALUE=DATE:20261216
+SUMMARY:🟠 GESCHAT | KO: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 1.0055\nDividend per aandeel: 0.5300 USD\nVerwacht bruto bedrag: 0.5329 USD\nValuta: USD\nBron: Financial Modeling Prep
 END:VEVENT
 BEGIN:VEVENT
-UID:O-2026-12-15-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20261215
-SUMMARY:O: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 17.722\; Dividend/share: 0.274000\; Estimated gross: 4.86 USD\; Date status: estimated\; Source: Alpha Vantage
-END:VEVENT
-BEGIN:VEVENT
-UID:DOC-2026-12-18-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20261218
-SUMMARY:DOC: WATCHLIST - dividend
-DESCRIPTION:Status: WATCHLIST - not owned\; Shares: 0.0\; Dividend/share: 0.101670\; Estimated gross: 0.00 USD\; Date status: estimated\; Source: Alpha Vantage
-END:VEVENT
-BEGIN:VEVENT
-UID:NVDA-2026-12-23-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:NVDA-2026-12-23-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261223
-SUMMARY:NVDA: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 1.9895\; Dividend/share: 0.250000\; Estimated gross: 0.50 USD\; Date status: estimated\; Source: Alpha Vantage
+DTEND;VALUE=DATE:20261224
+SUMMARY:🟠 GESCHAT | NVDA: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 1.9895\nDividend per aandeel: 0.2500 USD\nVerwacht bruto bedrag: 0.4974 USD\nValuta: USD\nBron: Financial Modeling Prep
 END:VEVENT
 BEGIN:VEVENT
-UID:FMTY14-2026-12-24-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:FMTY14-2026-12-24-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261224
-SUMMARY:FMTY14: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 710.0\; Dividend/share: 0.066900\; Estimated gross: 47.50 MXN\; Date status: estimated\; Source: Historical monthly distribution - estimate
+DTEND;VALUE=DATE:20261225
+SUMMARY:🟠 GESCHAT | FMTY14: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 710.0\nDividend per aandeel: 0.0669 MXN\nVerwacht bruto bedrag: 47.4990 MXN\nValuta: MXN\nBron: Historical monthly distribution - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:FMTY14-2026-12-28-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:FMTY14-2026-12-28-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20261228
-SUMMARY:FMTY14: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 710.0\; Dividend/share: 0.066900\; Estimated gross: 47.50 MXN\; Date status: estimated\; Source: Historical monthly distribution - estimate
+DTEND;VALUE=DATE:20261229
+SUMMARY:🟠 GESCHAT | FMTY14: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 710.0\nDividend per aandeel: 0.0669 MXN\nVerwacht bruto bedrag: 47.4990 MXN\nValuta: MXN\nBron: Historical monthly distribution - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:DOC-2026-12-30-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20261230
-SUMMARY:DOC: WATCHLIST - dividend
-DESCRIPTION:Status: WATCHLIST - not owned\; Shares: 0.0\; Dividend/share: 0.101670\; Estimated gross: 0.00 USD\; Date status: estimated\; Source: Alpha Vantage
+UID:ECMPA-2027-01-05-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:🟠 GESCHAT | ECMPA: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 4.0\nDividend per aandeel: 1.8300 EUR\nVerwacht bruto bedrag: 7.3200 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: AEB\nJaarlijks dividend per aandeel: 1.83 EUR\nTTM dividend per aandeel: 1.83 EUR\nGeschat dividend per aandeel: 1.8300 EUR\nGeschat bruto totaal: 7.3200 EUR\nAangenomen uitkeringsfrequentie: 1 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
 END:VEVENT
 BEGIN:VEVENT
-UID:PK-2026-12-31-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20261231
-SUMMARY:PK: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 0.5\; Dividend/share: 0.250000\; Estimated gross: 0.12 USD\; Date status: estimated\; Source: Alpha Vantage
-END:VEVENT
-BEGIN:VEVENT
-UID:FEMSAUBD-2027-01-13-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:FEMSAUBD-2027-01-13-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270113
-SUMMARY:FEMSAUBD: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 1.0\; Dividend/share: 3.202925\; Estimated gross: 3.20 MXN\; Date status: estimated\; Source: FEMSA shareholder announcement
+DTEND;VALUE=DATE:20270114
+SUMMARY:🟠 GESCHAT | FEMSAUBD: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 1.0\nDividend per aandeel: 3.2029 MXN\nVerwacht bruto bedrag: 3.2029 MXN\nValuta: MXN\nBron: FEMSA shareholder announcement
 END:VEVENT
 BEGIN:VEVENT
-UID:FEMSAUBD-2027-01-14-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:FEMSAUBD-2027-01-14-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270114
-SUMMARY:FEMSAUBD: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 1.0\; Dividend/share: 3.202925\; Estimated gross: 3.20 MXN\; Date status: official\; Source: FEMSA shareholder announcement
+DTEND;VALUE=DATE:20270115
+SUMMARY:🟢 OFFICIEEL | FEMSAUBD: expected dividend payment
+DESCRIPTION:Status: official\nAantal aandelen: 1.0\nDividend per aandeel: 3.2029 MXN\nVerwacht bruto bedrag: 3.2029 MXN\nValuta: MXN\nBron: FEMSA shareholder announcement
 END:VEVENT
 BEGIN:VEVENT
-UID:PK-2027-01-15-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20270115
-SUMMARY:PK: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 0.5\; Dividend/share: 0.250000\; Estimated gross: 0.12 USD\; Date status: estimated\; Source: Alpha Vantage
+UID:ENEL-2027-01-18-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:🟠 GESCHAT | ENEL: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 5.0\nDividend per aandeel: 0.2500 EUR\nVerwacht bruto bedrag: 1.2500 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: BVME\nJaarlijks dividend per aandeel: 0.5 EUR\nTTM dividend per aandeel: 0.49 EUR\nGeschat dividend per aandeel: 0.2500 EUR\nGeschat bruto totaal: 1.2500 EUR\nAangenomen uitkeringsfrequentie: 2 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
 END:VEVENT
 BEGIN:VEVENT
-UID:ENB-2027-02-16-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20270216
-SUMMARY:ENB: WATCHLIST - dividend
-DESCRIPTION:Status: WATCHLIST - not owned\; Shares: 0.0\; Dividend/share: 0.701336\; Estimated gross: 0.00 USD\; Date status: estimated\; Source: Alpha Vantage
+UID:KPN-2027-01-21-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:🟠 GESCHAT | KPN: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 10.0\nDividend per aandeel: 0.1600 EUR\nVerwacht bruto bedrag: 1.6000 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: AEB\nJaarlijks dividend per aandeel: 0.32 EUR\nTTM dividend per aandeel: 0.19 EUR\nGeschat dividend per aandeel: 0.1600 EUR\nGeschat bruto totaal: 1.6000 EUR\nAangenomen uitkeringsfrequentie: 2 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
 END:VEVENT
 BEGIN:VEVENT
-UID:ENB-2027-03-01-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
-DTSTART;VALUE=DATE:20270301
-SUMMARY:ENB: WATCHLIST - dividend
-DESCRIPTION:Status: WATCHLIST - not owned\; Shares: 0.0\; Dividend/share: 0.701336\; Estimated gross: 0.00 USD\; Date status: estimated\; Source: Alpha Vantage
+UID:SHELL-2027-02-17-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:🟠 GESCHAT | SHELL: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 3.0049\nDividend per aandeel: 0.3600 EUR\nVerwacht bruto bedrag: 1.0818 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: AEB\nJaarlijks dividend per aandeel: 1.44 EUR\nTTM dividend per aandeel: 1.42 EUR\nGeschat dividend per aandeel: 0.3600 EUR\nGeschat bruto totaal: 1.0818 EUR\nAangenomen uitkeringsfrequentie: 4 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
 END:VEVENT
 BEGIN:VEVENT
-UID:DANHOS13-2027-03-11-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:AGN-2027-03-02-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
+SUMMARY:🟠 GESCHAT | AGN: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 10.0\nDividend per aandeel: 0.4200 EUR\nVerwacht bruto bedrag: 4.2000 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: AEB\nJaarlijks dividend per aandeel: 0.84 EUR\nTTM dividend per aandeel: 0.42 EUR\nGeschat dividend per aandeel: 0.4200 EUR\nGeschat bruto totaal: 4.2000 EUR\nAangenomen uitkeringsfrequentie: 2 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
+END:VEVENT
+BEGIN:VEVENT
+UID:TDIV-2027-03-05-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:🟠 GESCHAT | TDIV: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 2.0\nDividend per aandeel: 0.4475 EUR\nVerwacht bruto bedrag: 0.8950 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: AEB\nJaarlijks dividend per aandeel: 1.79 EUR\nTTM dividend per aandeel: 1.79 EUR\nGeschat dividend per aandeel: 0.4475 EUR\nGeschat bruto totaal: 0.8950 EUR\nAangenomen uitkeringsfrequentie: 4 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
+END:VEVENT
+BEGIN:VEVENT
+UID:DANHOS13-2027-03-11-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270311
-SUMMARY:DANHOS13: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 50.0\; Dividend/share: 0.450000\; Estimated gross: 22.50 MXN\; Date status: estimated\; Source: Historical quarterly distribution - estimate
+DTEND;VALUE=DATE:20270312
+SUMMARY:🟠 GESCHAT | DANHOS13: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 50.0\nDividend per aandeel: 0.4500 MXN\nVerwacht bruto bedrag: 22.5000 MXN\nValuta: MXN\nBron: Historical quarterly distribution - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:DANHOS13-2027-03-12-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:DANHOS13-2027-03-12-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270312
-SUMMARY:DANHOS13: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 50.0\; Dividend/share: 0.450000\; Estimated gross: 22.50 MXN\; Date status: estimated\; Source: Historical quarterly distribution - estimate
+DTEND;VALUE=DATE:20270313
+SUMMARY:🟠 GESCHAT | DANHOS13: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 50.0\nDividend per aandeel: 0.4500 MXN\nVerwacht bruto bedrag: 22.5000 MXN\nValuta: MXN\nBron: Historical quarterly distribution - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:BBAJIOO-2027-05-07-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:9432-2027-03-30-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:🟠 GESCHAT | 9432: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 100.0\nDividend per aandeel: 2.7000 JPY\nVerwacht bruto bedrag: 270.0000 JPY\nValuta: JPY\nBron: User-provided IBKR portfolio screenshot\nRegio: Japan\nBeurs: TSEJ\nJaarlijks dividend per aandeel: 5.4 JPY\nTTM dividend per aandeel: 5.35 JPY\nGeschat dividend per aandeel: 2.7000 JPY\nGeschat bruto totaal: 270.0000 JPY\nAangenomen uitkeringsfrequentie: 2 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
+END:VEVENT
+BEGIN:VEVENT
+UID:MBG-2027-04-21-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:🟠 GESCHAT | MBG: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 10.0\nDividend per aandeel: 3.3600 EUR\nVerwacht bruto bedrag: 33.6000 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: IBIS\nJaarlijks dividend per aandeel: 3.36 EUR\nTTM dividend per aandeel: 3.5 EUR\nGeschat dividend per aandeel: 3.3600 EUR\nGeschat bruto totaal: 33.6000 EUR\nAangenomen uitkeringsfrequentie: 1 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
+END:VEVENT
+BEGIN:VEVENT
+UID:WDP-2027-04-29-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:🟠 GESCHAT | WDP: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 3.0\nDividend per aandeel: 2.5800 EUR\nVerwacht bruto bedrag: 7.7400 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: ENEXT.BE\nJaarlijks dividend per aandeel: 2.58 EUR\nTTM dividend per aandeel: 1.23 EUR\nGeschat dividend per aandeel: 2.5800 EUR\nGeschat bruto totaal: 7.7400 EUR\nAangenomen uitkeringsfrequentie: 1 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
+END:VEVENT
+BEGIN:VEVENT
+UID:BBAJIOO-2027-05-07-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270507
-SUMMARY:BBAJIOO: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 4.0\; Dividend/share: 1.910000\; Estimated gross: 7.64 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270508
+SUMMARY:🟠 GESCHAT | BBAJIOO: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 4.0\nDividend per aandeel: 1.9100 MXN\nVerwacht bruto bedrag: 7.6400 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:BOLSAA-2027-05-07-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:BOLSAA-2027-05-07-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270507
-SUMMARY:BOLSAA: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 40.0\; Dividend/share: 2.050000\; Estimated gross: 82.00 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270508
+SUMMARY:🟠 GESCHAT | BOLSAA: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 40.0\nDividend per aandeel: 2.0500 MXN\nVerwacht bruto bedrag: 82.0000 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:BBAJIOO-2027-05-10-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:SU-2027-05-07-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:🟠 GESCHAT | SU: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 0.7\nDividend per aandeel: 4.2000 EUR\nVerwacht bruto bedrag: 2.9400 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: SBF\nJaarlijks dividend per aandeel: 4.2 EUR\nTTM dividend per aandeel: 4.2 EUR\nGeschat dividend per aandeel: 4.2000 EUR\nGeschat bruto totaal: 2.9400 EUR\nAangenomen uitkeringsfrequentie: 1 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
+END:VEVENT
+BEGIN:VEVENT
+UID:BBAJIOO-2027-05-10-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270510
-SUMMARY:BBAJIOO: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 4.0\; Dividend/share: 1.910000\; Estimated gross: 7.64 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270511
+SUMMARY:🟠 GESCHAT | BBAJIOO: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 4.0\nDividend per aandeel: 1.9100 MXN\nVerwacht bruto bedrag: 7.6400 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:BOLSAA-2027-05-10-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:BOLSAA-2027-05-10-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270510
-SUMMARY:BOLSAA: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 40.0\; Dividend/share: 2.050000\; Estimated gross: 82.00 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270511
+SUMMARY:🟠 GESCHAT | BOLSAA: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 40.0\nDividend per aandeel: 2.0500 MXN\nVerwacht bruto bedrag: 82.0000 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:BIMBOA-2027-05-17-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:BIMBOA-2027-05-17-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270517
-SUMMARY:BIMBOA: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 2.0\; Dividend/share: 1.075000\; Estimated gross: 2.15 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270518
+SUMMARY:🟠 GESCHAT | BIMBOA: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 2.0\nDividend per aandeel: 1.0750 MXN\nVerwacht bruto bedrag: 2.1500 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:BIMBOA-2027-05-18-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:MELE-2027-05-17-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:🟠 GESCHAT | MELE: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 18.0\nDividend per aandeel: 1.8500 EUR\nVerwacht bruto bedrag: 33.3000 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: ENEXT.BE\nJaarlijks dividend per aandeel: 3.7 EUR\nTTM dividend per aandeel: 3.7 EUR\nGeschat dividend per aandeel: 1.8500 EUR\nGeschat bruto totaal: 33.3000 EUR\nAangenomen uitkeringsfrequentie: 2 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
+END:VEVENT
+BEGIN:VEVENT
+UID:BIMBOA-2027-05-18-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270518
-SUMMARY:BIMBOA: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 2.0\; Dividend/share: 1.075000\; Estimated gross: 2.15 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270519
+SUMMARY:🟠 GESCHAT | BIMBOA: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 2.0\nDividend per aandeel: 1.0750 MXN\nVerwacht bruto bedrag: 2.1500 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:ARA-2027-07-20-ex@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:ARA-2027-07-20-ex-dividend date@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270720
-SUMMARY:ARA: ex-dividend
-DESCRIPTION:Status: Portfolio\; Shares: 30.0\; Dividend/share: 0.164700\; Estimated gross: 4.94 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270721
+SUMMARY:🟠 GESCHAT | ARA: ex-dividend date
+DESCRIPTION:Status: estimated\nAantal aandelen: 30.0\nDividend per aandeel: 0.1647 MXN\nVerwacht bruto bedrag: 4.9410 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
 END:VEVENT
 BEGIN:VEVENT
-UID:ARA-2027-07-21-pay@dividend-calendar
-DTSTAMP:20261203T152656Z
+UID:ARA-2027-07-21-expected dividend payment@dividend-calendar
+DTSTAMP:20261203T173620Z
 DTSTART;VALUE=DATE:20270721
-SUMMARY:ARA: expected dividend payment
-DESCRIPTION:Status: Portfolio\; Shares: 30.0\; Dividend/share: 0.164700\; Estimated gross: 4.94 MXN\; Date status: estimated\; Source: Historical dividend pattern - estimate
+DTEND;VALUE=DATE:20270722
+SUMMARY:🟠 GESCHAT | ARA: expected dividend payment
+DESCRIPTION:Status: estimated\nAantal aandelen: 30.0\nDividend per aandeel: 0.1647 MXN\nVerwacht bruto bedrag: 4.9410 MXN\nValuta: MXN\nBron: Historical dividend pattern - estimate
+END:VEVENT
+BEGIN:VEVENT
+UID:SAN-2027-10-27-geschatte dividendbetaling@dividend-calendar
+DTSTAMP:20261203T173620Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+SUMMARY:🟠 GESCHAT | SAN: geschatte dividendbetaling
+DESCRIPTION:Status: estimated\nAantal aandelen: 3.0\nDividend per aandeel: 0.0650 EUR\nVerwacht bruto bedrag: 0.1950 EUR\nValuta: EUR\nBron: IBKR portfolio screenshots and estimates\nRegio: Europe\nBeurs: BM\nJaarlijks dividend per aandeel: 0.13 EUR\nTTM dividend per aandeel: 0.25 EUR\nGeschat dividend per aandeel: 0.0650 EUR\nGeschat bruto totaal: 0.1950 EUR\nAangenomen uitkeringsfrequentie: 2 keer per jaar\nDatum en bedrag zijn schattingen op basis van aangeleverde gegevens en aangenomen uitkeringsfrequentie.
 END:VEVENT
 END:VCALENDAR
