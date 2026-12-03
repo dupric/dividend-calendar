@@ -1,1 +1,159 @@
 
+{
+  "description": "Gemiddelde aankoopprijzen overgenomen uit IBKR-portefeuillescreenshots van 2026-12-03.",
+  "holdings": {
+    "WALMEX.MX": {
+      "average_cost": 52.14,
+      "currency": "MXN"
+    },
+    "GFNORTEO.MX": {
+      "average_cost": 229.13,
+      "currency": "MXN"
+    },
+    "BBAJIOO.MX": {
+      "average_cost": 62.0,
+      "currency": "MXN"
+    },
+    "BIMBOA.MX": {
+      "average_cost": 89.76,
+      "currency": "MXN"
+    },
+    "ARA.MX": {
+      "average_cost": 6.52,
+      "currency": "MXN"
+    },
+    "BOLSAA.MX": {
+      "average_cost": 38.2,
+      "currency": "MXN"
+    },
+    "FEMSAUBD.MX": {
+      "average_cost": 282.44,
+      "currency": "MXN"
+    },
+    "FMTY14.MX": {
+      "average_cost": 14.38,
+      "currency": "MXN"
+    },
+    "DANHOS13.MX": {
+      "average_cost": 28.61,
+      "currency": "MXN"
+    },
+    "MBG": {
+      "average_cost": 53.0,
+      "currency": "EUR"
+    },
+    "AGN": {
+      "average_cost": 8.038,
+      "currency": "EUR"
+    },
+    "TDIV": {
+      "average_cost": 58.72,
+      "currency": "EUR"
+    },
+    "SHELL": {
+      "average_cost": 33.2789,
+      "currency": "EUR"
+    },
+    "SAN": {
+      "average_cost": 11.9567,
+      "currency": "EUR"
+    },
+    "KPN": {
+      "average_cost": 4.736,
+      "currency": "EUR"
+    },
+    "ENEL": {
+      "average_cost": 10.326,
+      "currency": "EUR"
+    },
+    "WDP": {
+      "average_cost": 20.79,
+      "currency": "EUR"
+    },
+    "ECMPA": {
+      "average_cost": 26.45,
+      "currency": "EUR"
+    },
+    "SU": {
+      "average_cost": 219.7857,
+      "currency": "EUR"
+    },
+    "MELE": {
+      "average_cost": 55.1583,
+      "currency": "EUR"
+    },
+    "9432": {
+      "average_cost": 0.8805,
+      "currency": "JPY"
+    },
+    "NOK": {
+      "average_cost": 7.7,
+      "currency": "USD"
+    },
+    "QQQI": {
+      "average_cost": 54.34,
+      "currency": "USD"
+    },
+    "KO": {
+      "average_cost": 66.72,
+      "currency": "USD"
+    },
+    "PK": {
+      "average_cost": 16.51,
+      "currency": "USD"
+    },
+    "SPYI": {
+      "average_cost": 52.67,
+      "currency": "USD"
+    },
+    "AGNC": {
+      "average_cost": 10.14,
+      "currency": "USD"
+    },
+    "SCHD": {
+      "average_cost": 31.66,
+      "currency": "USD"
+    },
+    "MAIN": {
+      "average_cost": 55.56,
+      "currency": "USD"
+    },
+    "TELFY": {
+      "average_cost": 4.51,
+      "currency": "USD"
+    },
+    "NVDA": {
+      "average_cost": 158.83,
+      "currency": "USD"
+    },
+    "ADAM": {
+      "average_cost": 9.81,
+      "currency": "USD"
+    },
+    "ROL": {
+      "average_cost": 39.51,
+      "currency": "USD"
+    },
+    "PFE": {
+      "average_cost": 24.64,
+      "currency": "USD"
+    },
+    "VZ": {
+      "average_cost": 39.55,
+      "currency": "USD"
+    },
+    "O": {
+      "average_cost": 59.43,
+      "currency": "USD"
+    },
+    "VICI": {
+      "average_cost": 27.42,
+      "currency": "USD"
+    }
+  },
+  "notes": [
+    "Mexico en Verenigde Staten: gemiddelde aankoopprijs rechtstreeks overgenomen uit de kolom 'Gm. prijs'.",
+    "Europa en Japan: gemiddelde aankoopprijs berekend als kostprijs totaal gedeeld door het aantal aandelen.",
+    "SHELL.1RT is niet opgenomen omdat dit een rechten-/corporate-actionpositie is en geen gewone aandelenpositie."
+  ]
+}
