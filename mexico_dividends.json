@@ -1,1 +1,40 @@
 
+
+{
+  "currency": "MXN",
+  "holdings": {
+    "WALMEX": 19,
+    "GFNORTEO": 2,
+    "BBAJIOO": 4,
+    "BIMBOA": 2,
+    "ARA": 30,
+    "BOLSAA": 40,
+    "FEMSAUBD": 1,
+    "FMTY14": 710,
+    "DANHOS13": 50
+  },
+  "events": [
+    {
+      "ticker": "WALMEX",
+      "shares": 19,
+      "dividend_per_share": 0.58,
+      "currency": "MXN",
+      "ex_date": "2026-12-08",
+      "ex_date_status": "estimated",
+      "payment_date": "2026-12-09",
+      "payment_date_status": "official",
+      "source": "BMV"
+    },
+    {
+      "ticker": "GFNORTEO",
+      "shares": 2,
+      "dividend_per_share": 4.1796464601643,
+      "currency": "MXN",
+      "ex_date": "2026-12-09",
+      "ex_date_status": "estimated",
+      "payment_date": "2026-12-10",
+      "payment_date_status": "official",
+      "source": "BMV"
+    }
+  ]
+}
