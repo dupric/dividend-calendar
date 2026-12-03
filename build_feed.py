@@ -41,7 +41,6 @@ DIVIDEND_FREQUENCIES = {
 }
 
 # FMP-symbolen voor niet-Amerikaanse aandelen.
-# Controleer in de log welke symbolen jouw FMP-abonnement ondersteunt.
 FMP_SYMBOLS = {
     "MBG": "MBG.DE",
     "AGN": "AGN.AS",
@@ -212,11 +211,12 @@ def get_fmp_dividend_events(ticker, shares, watchlist_item=False):
     if not FMP_API_KEY:
         return False
 
-    print(f"FMP DIVIDEND: {ticker}")
+    api_symbol = FMP_SYMBOLS.get(ticker, ticker)
+    print(f"FMP DIVIDEND: {ticker} ({api_symbol})")
     try:
         response = requests.get(
             "https://financialmodelingprep.com/stable/dividends",
-            params={"symbol": ticker, "apikey": FMP_API_KEY},
+            params={"symbol": api_symbol, "apikey": FMP_API_KEY},
             timeout=TIMEOUT
         )
         response.raise_for_status()
@@ -225,6 +225,10 @@ def get_fmp_dividend_events(ticker, shares, watchlist_item=False):
             raise ValueError("FMP gaf geen lijst terug")
 
         found = False
+        currency = "JPY" if ticker == "9432" else (
+            "EUR" if ticker in REGIONAL_TICKERS else "USD"
+        )
+
         for row in rows:
             ex_date = safe_date(row.get("date"))
             pay_date = safe_date(row.get("paymentDate"))
@@ -232,12 +236,12 @@ def get_fmp_dividend_events(ticker, shares, watchlist_item=False):
 
             if future_date(ex_date):
                 add_event(ticker, shares, ex_date, "ex-dividend date",
-                          "USD", "Financial Modeling Prep", amount, "api",
+                          currency, "Financial Modeling Prep", amount, "api",
                           watchlist_item=watchlist_item)
                 found = True
             if future_date(pay_date):
                 add_event(ticker, shares, pay_date, "expected dividend payment",
-                          "USD", "Financial Modeling Prep", amount, "api",
+                          currency, "Financial Modeling Prep", amount, "api",
                           watchlist_item=watchlist_item)
                 found = True
         return found
@@ -418,11 +422,9 @@ def build_dividend_calendar():
         if ticker.endswith(".MX") or ticker in REGIONAL_TICKERS:
             continue
 
-        # Watchlist-aandelen hebben 0 stuks, maar hun dividenddatums
-        # moeten wel in de kalender komen. Het verwachte bedrag blijft onbekend.
         is_watchlist = ticker in watchlist_set and ticker not in holdings
 
-        print(f"\\nCHECK TICKER: {ticker}")
+        print(f"\nCHECK TICKER: {ticker}")
         found = get_fmp_dividend_events(ticker, shares, is_watchlist)
         if not found:
             print(f"FMP geen toekomstige events: {ticker}")
@@ -483,6 +485,11 @@ def build_dividend_calendar():
 # --------------------------------------------------
 
 def get_fmp_quotes(symbols):
+    """
+    Probeert eerst batch-quote. Als die niet werkt of geen bruikbare
+    resultaten geeft, probeert de functie per symbool de quote-endpoint.
+    Beschikbaarheid blijft afhankelijk van het FMP-abonnement.
+    """
     all_rows = []
     if not FMP_API_KEY:
         print("KOERSBEWAKING: FMP API key ontbreekt.")
@@ -491,6 +498,7 @@ def get_fmp_quotes(symbols):
     batch_size = 20
     for start in range(0, len(symbols), batch_size):
         batch = symbols[start:start + batch_size]
+        batch_rows = []
         try:
             response = requests.get(
                 "https://financialmodelingprep.com/stable/batch-quote",
@@ -500,20 +508,42 @@ def get_fmp_quotes(symbols):
             response.raise_for_status()
             rows = response.json()
             if isinstance(rows, list):
-                all_rows.extend(rows)
-                print(f"FMP QUOTE: {len(rows)} resultaten voor batch met {len(batch)} symbolen.")
+                batch_rows = rows
+                print(f"FMP BATCH QUOTE: {len(rows)} resultaten voor {len(batch)} symbolen.")
             else:
-                print(f"FMP QUOTE: onverwacht antwoord voor {batch}.")
+                print(f"FMP BATCH QUOTE: onverwacht antwoord voor {batch}.")
         except Exception as error:
-            print(f"FMP QUOTE WARNING ({', '.join(batch)}): {error}")
+            print(f"FMP BATCH QUOTE WARNING ({', '.join(batch)}): {error}")
+
+        # Bij een lege batchreactie proberen we per aandeel.
+        if not batch_rows:
+            for symbol in batch:
+                try:
+                    response = requests.get(
+                        "https://financialmodelingprep.com/stable/quote",
+                        params={"symbol": symbol, "apikey": FMP_API_KEY},
+                        timeout=TIMEOUT
+                    )
+                    response.raise_for_status()
+                    rows = response.json()
+                    if isinstance(rows, list) and rows:
+                        batch_rows.extend(rows)
+                        print(f"FMP INDIVIDUAL QUOTE: {symbol} OK")
+                    else:
+                        print(f"FMP INDIVIDUAL QUOTE: geen data voor {symbol}")
+                    time.sleep(0.25)
+                except Exception as error:
+                    print(f"FMP INDIVIDUAL QUOTE WARNING {symbol}: {error}")
+
+        all_rows.extend(batch_rows)
+
     return all_rows
 
 
 def build_price_alerts():
     """
-    Maakt ALTIJD price-alerts.json en price-alerts.ics aan.
-    Als FMP geen data levert, bevatten de resultaten een duidelijke status
-    en worden er geen koerswaarschuwingen verzonnen.
+    Maakt altijd price-alerts.json en price-alerts.ics aan.
+    Geen koersgegevens betekent geen verzonnen waarschuwingen.
     """
     print("\n--------------------------------")
     print("START KOERSBEWAKING")
@@ -647,7 +677,6 @@ def build_price_alerts():
                     "distance_percent": round(low_distance_percent, 2)
                 })
 
-    # Dit bestand wordt ook geschreven wanneer er nul koersen zijn.
     write_json(PRICE_ALERTS_JSON, {
         "checked_at": checked_at,
         "near_52_week_low_threshold_percent": PRICE_NEAR_LOW_PERCENT,
@@ -657,7 +686,6 @@ def build_price_alerts():
         "alerts": alerts
     })
 
-    # Maak de agenda ook aan wanneer er geen waarschuwingen zijn.
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     lines = make_calendar_header("Koerswaarschuwingen", "-//Price Alerts//EN")
 
