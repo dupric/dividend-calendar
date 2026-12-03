@@ -83,6 +83,113 @@ def future_date(event_date):
 
 
 # --------------------------------------------------
+# MBG AUTOMATISCH BIJWERKEN VIA FMP
+# --------------------------------------------------
+
+def update_mbg_from_api(europe_file):
+
+    if not FMP_API_KEY:
+        print("MBG: FMP API key ontbreekt. Schatting behouden.")
+        return
+
+    print("\nMBG: controleren op nieuwe dividendgegevens...")
+
+    try:
+        response = requests.get(
+            "https://financialmodelingprep.com/stable/dividends",
+            params={
+                "symbol": "MBG.DE",
+                "apikey": FMP_API_KEY
+            },
+            timeout=TIMEOUT
+        )
+
+        response.raise_for_status()
+        rows = response.json()
+
+        if not isinstance(rows, list):
+            print("MBG: ongeldig API-antwoord.")
+            return
+
+        candidates = []
+
+        for row in rows:
+
+            payment_date = safe_date(
+                row.get("paymentDate")
+            )
+
+            dividend = safe_amount(
+                row.get("dividend")
+            )
+
+            if (
+                payment_date
+                and payment_date >= TODAY
+                and dividend is not None
+                and dividend > 0
+            ):
+                candidates.append({
+                    "payment_date": payment_date,
+                    "dividend": dividend,
+                    "ex_date": row.get("date")
+                })
+
+        if not candidates:
+            print("MBG: nog geen nieuwe toekomstige betaling.")
+            print("MBG: bestaande schatting behouden.")
+            return
+
+        # Eerstvolgende toekomstige betaaldatum
+        event = min(
+            candidates,
+            key=lambda item: item["payment_date"]
+        )
+
+        data = load_json(europe_file)
+
+        if "MBG" not in data.get("holdings", {}):
+            print("MBG: positie ontbreekt in Europees JSON-bestand.")
+            return
+
+        mbg = data["holdings"]["MBG"]
+
+        # API-bedrag is het bedrag per uitkering.
+        mbg["annual_dividend_per_share"] = event["dividend"]
+        mbg["next_dividend_date"] = (
+            event["payment_date"].isoformat()
+        )
+
+        mbg["api_status"] = "API"
+        mbg["api_ex_date"] = event["ex_date"]
+        mbg["api_payment_date"] = (
+            event["payment_date"].isoformat()
+        )
+
+        europe_file.write_text(
+            json.dumps(
+                data,
+                indent=2,
+                ensure_ascii=False
+            ),
+            encoding="utf-8"
+        )
+
+        print("MBG: gegevens automatisch bijgewerkt.")
+        print(
+            f"Dividend per aandeel: "
+            f"EUR {event['dividend']:.4f}"
+        )
+        print(
+            f"Betaaldatum: {event['payment_date']}"
+        )
+
+    except Exception as error:
+        print(f"MBG API WARNING: {error}")
+        print("MBG: bestaande gegevens behouden.")
+
+
+# --------------------------------------------------
 # PORTFOLIO LADEN
 # --------------------------------------------------
 
@@ -450,10 +557,6 @@ for item in mexico_events:
 # EUROPA EN JAPAN
 # --------------------------------------------------
 
-# Geschat aantal uitkeringen per jaar.
-# Dit zijn aannames; de werkelijke frequentie
-# en het bedrag kunnen afwijken.
-
 DIVIDEND_FREQUENCIES = {
     "AGN": 2,
     "TDIV": 4,
@@ -465,7 +568,8 @@ DIVIDEND_FREQUENCIES = {
     "ECMPA": 1,
     "SU": 1,
     "MELE": 2,
-    "9432": 2
+    "9432": 2,
+    "MBG": 1
 }
 
 
@@ -516,6 +620,13 @@ def load_regional_dividends(path, default_currency):
         frequency = DIVIDEND_FREQUENCIES.get(
             ticker, 1
         )
+
+        # MBG API-bedrag is al per uitkering.
+        if (
+            ticker == "MBG"
+            and details.get("api_status") == "API"
+        ):
+            frequency = 1
 
         estimated_per_share = None
         estimated_total = None
@@ -586,6 +697,9 @@ def load_regional_dividends(path, default_currency):
 # --------------------------------------------------
 # EUROPESE EN JAPANSE BESTANDEN
 # --------------------------------------------------
+
+# Eerst MBG controleren en Europees JSON-bestand bijwerken.
+update_mbg_from_api(EUROPE_FILE)
 
 load_regional_dividends(
     EUROPE_FILE,
