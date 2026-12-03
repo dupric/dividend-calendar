@@ -488,8 +488,9 @@ def build_dividend_calendar():
 def get_yahoo_quote(ticker, yahoo_symbol):
     """
     Haalt ongeveer één jaar koershistorie op via Yahoo Finance.
-    Gebruikt de laatste slotkoers en het laagste/hoogste dagkoersniveau
-    in de opgehaalde periode als 52-weeks laag/hoog.
+    Gebruikt de laatste beschikbare slotkoers en het laagste/hoogste
+    dagkoersniveau in de opgehaalde periode.
+    Ondersteunt zowel gewone kolommen als MultiIndex-kolommen.
     """
     try:
         frame = yf.download(
@@ -505,40 +506,56 @@ def get_yahoo_quote(ticker, yahoo_symbol):
             print(f"YAHOO GEEN DATA: {ticker} ({yahoo_symbol})")
             return None
 
-        # yfinance kan bij sommige versies MultiIndex-kolommen teruggeven.
+        # yfinance kan kolommen als MultiIndex teruggeven.
+        # Zoek de kolomlaag waarin Open/High/Low/Close staan.
         if getattr(frame.columns, "nlevels", 1) > 1:
-            try:
-                frame.columns = frame.columns.get_level_values(0)
-            except Exception:
-                pass
+            flattened = False
+            for level in range(frame.columns.nlevels):
+                values = frame.columns.get_level_values(level)
+                if "Close" in values:
+                    frame.columns = values
+                    flattened = True
+                    break
+            if not flattened:
+                print(f"YAHOO ONBEKENDE KOLOMMEN: {ticker} ({yahoo_symbol})")
+                return None
 
-        if "Close" not in frame.columns:
-            print(f"YAHOO GEEN SLOTKOERS: {ticker} ({yahoo_symbol})")
+        required = ["Close", "Low", "High"]
+        missing = [column for column in required if column not in frame.columns]
+        if missing:
+            print(f"YAHOO ONTBREKENDE KOLOMMEN {ticker}: {missing}")
             return None
 
         close_values = frame["Close"].dropna()
+        low_values = frame["Low"].dropna()
+        high_values = frame["High"].dropna()
+
+        # Extra bescherming als een yfinance-versie een DataFrame teruggeeft.
+        if getattr(close_values, "ndim", 1) > 1:
+            close_values = close_values.squeeze()
+        if getattr(low_values, "ndim", 1) > 1:
+            low_values = low_values.squeeze()
+        if getattr(high_values, "ndim", 1) > 1:
+            high_values = high_values.squeeze()
+
         if close_values.empty:
             print(f"YAHOO GEEN SLOTKOERS: {ticker} ({yahoo_symbol})")
             return None
 
         price = safe_amount(close_values.iloc[-1])
-        year_low = (
-            safe_amount(frame["Low"].dropna().min())
-            if "Low" in frame.columns and not frame["Low"].dropna().empty
-            else None
-        )
-        year_high = (
-            safe_amount(frame["High"].dropna().max())
-            if "High" in frame.columns and not frame["High"].dropna().empty
-            else None
-        )
-
-        last_index = close_values.index[-1]
-        timestamp = last_index.isoformat() if hasattr(last_index, "isoformat") else str(last_index)
+        year_low = safe_amount(low_values.min()) if not low_values.empty else None
+        year_high = safe_amount(high_values.max()) if not high_values.empty else None
 
         if price is None or price <= 0:
             print(f"YAHOO ONGELDIGE KOERS: {ticker} ({yahoo_symbol})")
             return None
+
+        last_index = close_values.index[-1]
+        timestamp = (
+            last_index.isoformat()
+            if hasattr(last_index, "isoformat")
+            else str(last_index)
+        )
 
         return {
             "price": price,
