@@ -90,6 +90,36 @@ def is_mexican_ticker(ticker):
     return normalized.endswith(".MX") or normalized in MEXICAN_TICKERS
 
 
+def normalize_mexican_ticker(ticker):
+    """Maak .MX-tickers vergelijkbaar met dezelfde ticker zonder .MX."""
+    normalized = str(ticker).strip().upper()
+    return normalized[:-3] if normalized.endswith(".MX") else normalized
+
+
+def get_mexican_shares(holdings, ticker):
+    """Zoek het aantal Mexicaanse aandelen, ongeacht het gebruik van .MX."""
+    if not isinstance(holdings, dict):
+        return 0
+
+    target = normalize_mexican_ticker(ticker)
+
+    # Eerst de exacte schrijfwijze proberen.
+    if ticker in holdings:
+        value = holdings[ticker]
+        if isinstance(value, dict):
+            value = value.get("shares", 0)
+        return safe_amount(value) or 0
+
+    # Daarna zoeken op genormaliseerde tickernaam.
+    for holding_ticker, value in holdings.items():
+        if normalize_mexican_ticker(holding_ticker) == target:
+            if isinstance(value, dict):
+                value = value.get("shares", 0)
+            return safe_amount(value) or 0
+
+    return 0
+
+
 def safe_date(value):
     if not value:
         return None
@@ -413,7 +443,7 @@ def build_dividend_calendar():
     mexico_holdings = mexico.get("holdings", {})
     for item in mexico.get("events", []):
         ticker = item.get("ticker", "Onbekend")
-        shares = safe_amount(mexico_holdings.get(ticker, 0)) or 0
+        shares = get_mexican_shares(mexico_holdings, ticker)
         amount = safe_amount(item.get("dividend_per_share"))
         currency = item.get("currency", "MXN")
         source = item.get("source", "Mexico JSON")
