@@ -17,6 +17,7 @@ if not API_KEY:
 cfg = json.loads(Path("portfolio.json").read_text())
 holdings = dict(cfg["holdings"])
 
+# Neem toekomstige aankopen uit de watchlist mee
 if cfg.get("include_watchlist"):
     for ticker in cfg.get("watchlist", []):
         holdings.setdefault(ticker, 0.0)
@@ -26,6 +27,8 @@ end = start + timedelta(days=400)
 
 all_events = []
 errors = []
+successful_tickers = 0
+empty_tickers = []
 
 
 # --------------------------------------------------
@@ -56,6 +59,7 @@ def add_event(uid, day, summary, description):
 
 # --------------------------------------------------
 # HANDMATIGE MAIN DIVIDENDEN
+# LET OP: DATUMS EN BEDRAGEN NOG VERIFIËREN
 # --------------------------------------------------
 
 def add_main_dividends(shares):
@@ -121,12 +125,30 @@ for ticker, shares in holdings.items():
         rows = response.json()
 
         if not isinstance(rows, list):
-            raise ValueError("Unexpected API response")
+            raise ValueError(
+                f"Unexpected API response: {str(rows)[:200]}"
+            )
 
         print(
             f"CHECK TICKER: {ticker} - "
             f"FMP records: {len(rows)}"
         )
+
+        # MAIN fallback bij lege FMP-resultaten
+        if ticker == "MAIN" and len(rows) == 0:
+
+            print(
+                "FMP returned no MAIN records; "
+                "using manual fallback."
+            )
+
+            add_main_dividends(shares)
+            continue
+
+        if len(rows) == 0:
+            empty_tickers.append(ticker)
+
+        successful_tickers += 1
 
         for row in rows:
 
@@ -184,8 +206,7 @@ for ticker, shares in holdings.items():
             f"WARNING: {ticker} could not be refreshed: {exc}"
         )
 
-        # MAIN ALTERNATIEVE GEGEVENS
-
+        # MAIN fallback bij API-fout
         if ticker == "MAIN":
 
             print("Using manual MAIN dividend fallback.")
@@ -200,7 +221,8 @@ for ticker, shares in holdings.items():
 if not all_events:
 
     raise SystemExit(
-        "No dividend events returned; refusing to overwrite calendar. "
+        "No dividend events returned; "
+        "refusing to overwrite calendar. "
         + "; ".join(errors)
     )
 
@@ -231,6 +253,8 @@ print("DIVIDEND CALENDAR UPDATE")
 print("--------------------------------")
 
 print(f"Tickers checked: {len(holdings)}")
+print(f"Tickers with API response: {successful_tickers}")
+print(f"Tickers with empty response: {empty_tickers}")
 print(f"Calendar events: {len(all_events) // 7}")
 
 if errors:
@@ -242,6 +266,6 @@ if errors:
 
 else:
 
-    print("All tickers refreshed successfully.")
+    print("All tickers refreshed without API errors.")
 
 print("Wrote docs/dividend.ics")
