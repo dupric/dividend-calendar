@@ -19,28 +19,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Repository ophalen
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
 
+      # 2. Python installeren
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
+      # 3. Benodigde bibliotheken installeren
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install requests yfinance
 
+      # 4. Dividendkalender en koerswaarschuwingen bouwen
       - name: Build dividend calendar and price alerts
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           ALPHA_VANTAGE_API_KEY: ${{ secrets.ALPHA_VANTAGE_API_KEY }}
-        run: python build_feed.py
+        run: |
+          python build_feed.py
 
+      # 5. Controleren of alle bestanden bestaan
       - name: Check generated files
         run: |
           echo "Inhoud van docs:"
@@ -52,6 +58,7 @@ jobs:
 
           echo "Alle drie bestanden zijn aangemaakt en niet leeg."
 
+      # 6. Alle gewijzigde bestanden opslaan
       - name: Commit updated calendar and price alerts
         run: |
           git config user.name "github-actions[bot]"
@@ -59,9 +66,15 @@ jobs:
 
           git add -A docs/
 
+          git add european_dividends.json
+          git add mexico_dividends.json
+          git add japan_dividends.json
+
           if ! git diff --cached --quiet; then
-            git commit -m "Update dividend calendar and price alerts"
+            git commit -m "Update dividend calendar and price data"
+
             git pull --rebase origin main
+
             git push origin main
           else
             echo "Geen wijzigingen om op te slaan."
