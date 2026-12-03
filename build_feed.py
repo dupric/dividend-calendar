@@ -75,7 +75,6 @@ owned_holdings = {
 
 watchlist = cfg.get("watchlist", [])
 
-# Watchlist toevoegen zonder bestaande aantallen te wijzigen.
 holdings = dict(owned_holdings)
 
 for ticker in watchlist:
@@ -92,16 +91,24 @@ print("WATCHLIST ONLY:", sorted(watchlist_only))
 
 
 # --------------------------------------------------
-# DIVIDENDGEGEVENS OPHALEN
+# DIVIDENDGEGEVENS OPSLAAN
 # --------------------------------------------------
 
 all_events = []
 successful_tickers = 0
 
 
-def add_event(ticker, shares, dividend, event_date,
-              event_type, currency, source, watchlist_item=False,
-              status="estimated"):
+def add_event(
+    ticker,
+    shares,
+    dividend,
+    event_date,
+    event_type,
+    currency,
+    source,
+    watchlist_item=False,
+    status="estimated"
+):
 
     if not future_date(event_date):
         return
@@ -110,17 +117,23 @@ def add_event(ticker, shares, dividend, event_date,
 
     if watchlist_item:
         label = "WATCHLIST - not owned"
+        marker = "🔵 WATCHLIST"
         gross = 0.0
+
+    elif str(status).lower() == "official":
+        label = "OFFICIAL - confirmed"
+        marker = "🟢 OFFICIEEL"
+
     else:
-        label = "Portfolio"
+        label = "ESTIMATED - not confirmed"
+        marker = "🟠 GESCHAT"
 
     if event_type == "ex":
-        summary = f"{ticker}: ex-dividend"
+        event_description = "ex-dividend"
     else:
-        summary = f"{ticker}: expected dividend payment"
+        event_description = "expected dividend payment"
 
-    if watchlist_item:
-        summary = f"{ticker}: WATCHLIST - dividend"
+    summary = f"{marker} | {ticker}: {event_description}"
 
     description = (
         f"Status: {label}; "
@@ -139,7 +152,12 @@ def add_event(ticker, shares, dividend, event_date,
     })
 
 
+# --------------------------------------------------
+# FINANCIAL MODELING PREP
+# --------------------------------------------------
+
 def get_fmp_events(ticker, shares, watchlist_item):
+
     print(f"CHECK FMP: {ticker}")
 
     response = requests.get(
@@ -160,6 +178,7 @@ def get_fmp_events(ticker, shares, watchlist_item):
     found = 0
 
     for row in rows:
+
         dividend = safe_amount(row.get("dividend"))
 
         ex_date = safe_date(
@@ -175,22 +194,41 @@ def get_fmp_events(ticker, shares, watchlist_item):
 
         if future_date(ex_date):
             add_event(
-                ticker, shares, dividend, ex_date,
-                "ex", "USD", "FMP", watchlist_item
+                ticker,
+                shares,
+                dividend,
+                ex_date,
+                "ex",
+                "USD",
+                "FMP",
+                watchlist_item,
+                "estimated"
             )
             found += 1
 
         if future_date(payment_date):
             add_event(
-                ticker, shares, dividend, payment_date,
-                "pay", "USD", "FMP", watchlist_item
+                ticker,
+                shares,
+                dividend,
+                payment_date,
+                "pay",
+                "USD",
+                "FMP",
+                watchlist_item,
+                "estimated"
             )
             found += 1
 
     return found
 
 
+# --------------------------------------------------
+# ALPHA VANTAGE
+# --------------------------------------------------
+
 def get_alpha_vantage_events(ticker, shares, watchlist_item):
+
     print(f"Trying Alpha Vantage for {ticker}")
 
     time.sleep(1.2)
@@ -221,6 +259,7 @@ def get_alpha_vantage_events(ticker, shares, watchlist_item):
     found = 0
 
     for row in rows:
+
         dividend = safe_amount(row.get("amount"))
 
         ex_date = safe_date(row.get("ex_dividend_date"))
@@ -231,15 +270,29 @@ def get_alpha_vantage_events(ticker, shares, watchlist_item):
 
         if future_date(ex_date):
             add_event(
-                ticker, shares, dividend, ex_date,
-                "ex", "USD", "Alpha Vantage", watchlist_item
+                ticker,
+                shares,
+                dividend,
+                ex_date,
+                "ex",
+                "USD",
+                "Alpha Vantage",
+                watchlist_item,
+                "estimated"
             )
             found += 1
 
         if future_date(payment_date):
             add_event(
-                ticker, shares, dividend, payment_date,
-                "pay", "USD", "Alpha Vantage", watchlist_item
+                ticker,
+                shares,
+                dividend,
+                payment_date,
+                "pay",
+                "USD",
+                "Alpha Vantage",
+                watchlist_item,
+                "estimated"
             )
             found += 1
 
@@ -258,13 +311,18 @@ for ticker, shares in holdings.items():
     watchlist_item = ticker in watchlist_only
 
     try:
+
         count = get_fmp_events(
-            ticker, shares, watchlist_item
+            ticker,
+            shares,
+            watchlist_item
         )
 
         if count == 0:
             count = get_alpha_vantage_events(
-                ticker, shares, watchlist_item
+                ticker,
+                shares,
+                watchlist_item
             )
 
         if count > 0:
@@ -274,18 +332,26 @@ for ticker, shares in holdings.items():
             print(f"NO FUTURE EVENTS: {ticker}")
 
     except Exception as error:
+
         print(f"ERROR {ticker}: {error}")
 
         try:
+
             count = get_alpha_vantage_events(
-                ticker, shares, watchlist_item
+                ticker,
+                shares,
+                watchlist_item
             )
 
             if count > 0:
                 successful_tickers += 1
 
         except Exception as fallback_error:
-            print(f"ALPHA VANTAGE ERROR {ticker}: {fallback_error}")
+
+            print(
+                f"ALPHA VANTAGE ERROR "
+                f"{ticker}: {fallback_error}"
+            )
 
 
 # --------------------------------------------------
@@ -330,7 +396,10 @@ if MEXICO_FILE.exists():
                 "ex",
                 currency,
                 source,
-                status=event.get("ex_date_status", "estimated")
+                status=event.get(
+                    "ex_date_status",
+                    "estimated"
+                )
             )
 
         if payment_date:
@@ -342,7 +411,10 @@ if MEXICO_FILE.exists():
                 "pay",
                 currency,
                 source,
-                status=event.get("payment_date_status", "estimated")
+                status=event.get(
+                    "payment_date_status",
+                    "estimated"
+                )
             )
 
 
@@ -413,12 +485,24 @@ watchlist_events = sum(
     if "WATCHLIST" in event["summary"]
 )
 
+official_events = sum(
+    1 for event in all_events
+    if "OFFICIEEL" in event["summary"]
+)
+
+estimated_events = sum(
+    1 for event in all_events
+    if "GESCHAT" in event["summary"]
+)
+
 portfolio_events = len(all_events) - watchlist_events
 
 print("--------------------------------")
 print("DIVIDEND CALENDAR UPDATED")
 print("--------------------------------")
 print("Portfolio events:", portfolio_events)
+print("Official events:", official_events)
+print("Estimated events:", estimated_events)
 print("Watchlist events:", watchlist_events)
 print("Total events:", len(all_events))
 print("Successful US tickers:", successful_tickers)
