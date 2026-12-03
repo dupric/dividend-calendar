@@ -2,6 +2,7 @@ import json
 import os
 import time
 import requests
+import yfinance as yf
 
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -481,88 +482,81 @@ def build_dividend_calendar():
 
 
 # --------------------------------------------------
-# KOERSOPHALEN VIA FMP
+# KOERSOPHALEN VIA YAHOO FINANCE
 # --------------------------------------------------
 
-def get_fmp_quotes(symbols):
+def get_yahoo_quote(ticker, yahoo_symbol):
     """
-    Probeert eerst batch-quote. Daarna probeert hij PER ONTBREKEND SYMBOOL
-    de individuele quote-endpoint. Dit gebeurt dus ook als batch-quote
-    slechts een deel van de aangevraagde koersen teruggeeft.
+    Haalt ongeveer één jaar koershistorie op via Yahoo Finance.
+    Gebruikt de laatste slotkoers en het laagste/hoogste dagkoersniveau
+    in de opgehaalde periode als 52-weeks laag/hoog.
     """
-    all_rows = []
-    if not FMP_API_KEY:
-        print("KOERSBEWAKING: FMP API key ontbreekt.")
-        return all_rows
-
-    batch_size = 20
-    returned_symbols = set()
-
-    # Stap 1: batch-aanvragen
-    for start in range(0, len(symbols), batch_size):
-        batch = symbols[start:start + batch_size]
-        try:
-            response = requests.get(
-                "https://financialmodelingprep.com/stable/batch-quote",
-                params={"symbols": ",".join(batch), "apikey": FMP_API_KEY},
-                timeout=TIMEOUT
-            )
-            response.raise_for_status()
-            rows = response.json()
-
-            if isinstance(rows, list):
-                for row in rows:
-                    if isinstance(row, dict) and row.get("symbol"):
-                        all_rows.append(row)
-                        returned_symbols.add(row["symbol"])
-                print(
-                    f"FMP BATCH QUOTE: {len(rows)} resultaten "
-                    f"voor {len(batch)} aangevraagde symbolen."
-                )
-            else:
-                print(f"FMP BATCH QUOTE: onverwacht antwoord voor {batch}.")
-        except Exception as error:
-            print(f"FMP BATCH QUOTE WARNING ({', '.join(batch)}): {error}")
-
-    # Stap 2: individueel proberen voor ieder ontbrekend symbool
-    missing_symbols = [symbol for symbol in symbols if symbol not in returned_symbols]
-    if missing_symbols:
-        print(
-            f"FMP INDIVIDUAL FALLBACK: {len(missing_symbols)} "
-            "ontbrekende symbolen worden apart geprobeerd."
+    try:
+        frame = yf.download(
+            yahoo_symbol,
+            period="1y",
+            interval="1d",
+            auto_adjust=False,
+            progress=False,
+            threads=False
         )
 
-    for symbol in missing_symbols:
-        try:
-            response = requests.get(
-                "https://financialmodelingprep.com/stable/quote",
-                params={"symbol": symbol, "apikey": FMP_API_KEY},
-                timeout=TIMEOUT
-            )
-            response.raise_for_status()
-            rows = response.json()
+        if frame is None or frame.empty:
+            print(f"YAHOO GEEN DATA: {ticker} ({yahoo_symbol})")
+            return None
 
-            if isinstance(rows, list) and rows:
-                for row in rows:
-                    if isinstance(row, dict) and row.get("symbol"):
-                        all_rows.append(row)
-                        returned_symbols.add(row["symbol"])
-                print(f"FMP INDIVIDUAL QUOTE: {symbol} OK")
-            else:
-                print(f"FMP INDIVIDUAL QUOTE: geen data voor {symbol}")
-        except Exception as error:
-            print(f"FMP INDIVIDUAL QUOTE WARNING {symbol}: {error}")
+        # yfinance kan bij sommige versies MultiIndex-kolommen teruggeven.
+        if getattr(frame.columns, "nlevels", 1) > 1:
+            try:
+                frame.columns = frame.columns.get_level_values(0)
+            except Exception:
+                pass
 
-        # Beperk het aantal snelle opeenvolgende API-aanvragen.
-        time.sleep(0.25)
+        if "Close" not in frame.columns:
+            print(f"YAHOO GEEN SLOTKOERS: {ticker} ({yahoo_symbol})")
+            return None
 
-    return all_rows
+        close_values = frame["Close"].dropna()
+        if close_values.empty:
+            print(f"YAHOO GEEN SLOTKOERS: {ticker} ({yahoo_symbol})")
+            return None
+
+        price = safe_amount(close_values.iloc[-1])
+        year_low = (
+            safe_amount(frame["Low"].dropna().min())
+            if "Low" in frame.columns and not frame["Low"].dropna().empty
+            else None
+        )
+        year_high = (
+            safe_amount(frame["High"].dropna().max())
+            if "High" in frame.columns and not frame["High"].dropna().empty
+            else None
+        )
+
+        last_index = close_values.index[-1]
+        timestamp = last_index.isoformat() if hasattr(last_index, "isoformat") else str(last_index)
+
+        if price is None or price <= 0:
+            print(f"YAHOO ONGELDIGE KOERS: {ticker} ({yahoo_symbol})")
+            return None
+
+        return {
+            "price": price,
+            "yearLow": year_low,
+            "yearHigh": year_high,
+            "timestamp": timestamp,
+            "symbol": yahoo_symbol
+        }
+
+    except Exception as error:
+        print(f"YAHOO FOUT {ticker} ({yahoo_symbol}): {error}")
+        return None
 
 
 def build_price_alerts():
     """
     Maakt altijd price-alerts.json en price-alerts.ics aan.
-    Geen koersgegevens betekent geen verzonnen waarschuwingen.
+    Yahoo Finance is de koersbron. Er worden geen koersen verzonnen.
     """
     print("\n--------------------------------")
     print("START KOERSBEWAKING")
@@ -576,41 +570,24 @@ def build_price_alerts():
     cost_data = load_json(AVERAGE_COSTS_FILE)
     cost_holdings = cost_data.get("holdings", {}) if isinstance(cost_data, dict) else {}
 
-    if not FMP_API_KEY:
-        print("KOERSBEWAKING: FMP_API_KEY ontbreekt.")
-        unavailable = list(cost_holdings.keys())
-    elif not cost_holdings:
+    if not cost_holdings:
         print("KOERSBEWAKING: geen aankoopprijzen in average_costs.json.")
     else:
-        symbol_to_ticker = {
-            FMP_SYMBOLS.get(ticker, ticker): ticker
-            for ticker in cost_holdings
-        }
-        symbols = list(symbol_to_ticker.keys())
         print(f"Aankoopprijzen gevonden: {len(cost_holdings)}")
-        print(f"FMP-symbolen aangevraagd: {len(symbols)}")
-
-        rows = get_fmp_quotes(symbols)
-        quotes = {}
-
-        for row in rows:
-            symbol = row.get("symbol")
-            if symbol in symbol_to_ticker:
-                quotes[symbol_to_ticker[symbol]] = row
+        print("Koersbron: Yahoo Finance")
 
         for ticker, details in cost_holdings.items():
-            quote_symbol = FMP_SYMBOLS.get(ticker, ticker)
-            quote = quotes.get(ticker)
-
-            average_cost = safe_amount(details.get("average_cost"))
+            yahoo_symbol = FMP_SYMBOLS.get(ticker, ticker)
             currency = details.get("currency", "Onbekend")
+            average_cost = safe_amount(details.get("average_cost"))
+
+            quote = get_yahoo_quote(ticker, yahoo_symbol)
 
             if not quote:
                 unavailable.append(ticker)
-                print(f"KOERS NIET BESCHIKBAAR: {ticker} ({quote_symbol})")
                 results.append({
                     "ticker": ticker,
-                    "fmp_symbol": quote_symbol,
+                    "yahoo_symbol": yahoo_symbol,
                     "currency": currency,
                     "average_cost": average_cost,
                     "current_price": None,
@@ -629,7 +606,7 @@ def build_price_alerts():
                 print(f"ONGELDIGE AANKOOPPRIJS OF KOERS: {ticker}")
                 results.append({
                     "ticker": ticker,
-                    "fmp_symbol": quote_symbol,
+                    "yahoo_symbol": yahoo_symbol,
                     "currency": currency,
                     "average_cost": average_cost,
                     "current_price": price,
@@ -648,7 +625,7 @@ def build_price_alerts():
 
             results.append({
                 "ticker": ticker,
-                "fmp_symbol": quote_symbol,
+                "yahoo_symbol": yahoo_symbol,
                 "currency": currency,
                 "average_cost": average_cost,
                 "current_price": price,
@@ -696,9 +673,12 @@ def build_price_alerts():
                     "distance_percent": round(low_distance_percent, 2)
                 })
 
+            time.sleep(0.15)
+
     write_json(PRICE_ALERTS_JSON, {
         "checked_at": checked_at,
         "near_52_week_low_threshold_percent": PRICE_NEAR_LOW_PERCENT,
+        "price_source": "Yahoo Finance",
         "status": "partial" if unavailable else "ok",
         "unavailable_tickers": unavailable,
         "results": results,
