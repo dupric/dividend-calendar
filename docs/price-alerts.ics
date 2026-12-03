@@ -7,10 +7,10 @@ X-WR-CALNAME:Koerswaarschuwingen
 X-WR-TIMEZONE:America/Mexico_City
 BEGIN:VEVENT
 UID:NVDA-below_average_cost@price-alerts
-DTSTAMP:20261203T181754Z
+DTSTAMP:20261203T182822Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:ROOD: NVDA onder aankoopprijs
-DESCRIPTION:Actuele koers: 150.3800 USD\nGemiddelde aankoopprijs: 158.8300 USD\nVerschil: -5.32%
+DESCRIPTION:Actuele koers: 149.5100 USD\nGemiddelde aankoopprijs: 158.8300 USD\nVerschil: -5.87%
 END:VEVENT
 END:VCALENDAR
