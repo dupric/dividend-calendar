@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T12:57:53.086591+00:00",
+  "checked_at": "2026-12-21T13:11:24.562921+00:00",
   "near_52_week_low_threshold_percent": 5.0,
   "price_source": "Yahoo Finance",
   "currency_check": "Average-cost alerts require matching verified currencies; 52-week-low alerts use Yahoo data only",
@@ -18,7 +18,7 @@
       "year_high": 59.810001373291016,
       "distance_from_year_low_percent": 9.89,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -2.91,
       "difference_percent": -5.58,
       "status": "ok"
@@ -34,7 +34,7 @@
       "year_high": 218.38999938964844,
       "distance_from_year_low_percent": 22.78,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -27.77,
       "difference_percent": -12.12,
       "status": "ok"
@@ -50,7 +50,7 @@
       "year_high": 60.9900016784668,
       "distance_from_year_low_percent": 19.33,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -8.3,
       "difference_percent": -13.39,
       "status": "ok"
@@ -66,7 +66,7 @@
       "year_high": 76.37000274658203,
       "distance_from_year_low_percent": 43.13,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -13.86,
       "difference_percent": -15.44,
       "status": "ok"
@@ -82,7 +82,7 @@
       "year_high": 5.349999904632568,
       "distance_from_year_low_percent": 53.67,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -1.28,
       "difference_percent": -19.63,
       "status": "ok"
@@ -98,7 +98,7 @@
       "year_high": 41.209999084472656,
       "distance_from_year_low_percent": 13.15,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -0.09,
       "difference_percent": -0.24,
       "status": "ok"
@@ -114,7 +114,7 @@
       "year_high": 259.5799865722656,
       "distance_from_year_low_percent": 39.28,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -35.92,
       "difference_percent": -12.72,
       "status": "ok"
@@ -130,7 +130,7 @@
       "year_high": 17.149999618530273,
       "distance_from_year_low_percent": 24.19,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": 2.2,
       "difference_percent": 15.3,
       "status": "ok"
@@ -146,7 +146,7 @@
       "year_high": 32.13999938964844,
       "distance_from_year_low_percent": 14.3,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -0.23,
       "difference_percent": -0.8,
       "status": "ok"
@@ -157,14 +157,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 53.0,
-      "current_price": 36.8650016784668,
+      "current_price": 37.70500183105469,
       "year_low": 35.915000915527344,
       "year_high": 62.34000015258789,
-      "distance_from_year_low_percent": 2.65,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": -16.135,
-      "difference_percent": -30.44,
+      "distance_from_year_low_percent": 4.98,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": -15.295,
+      "difference_percent": -28.86,
       "status": "ok"
     },
     {
@@ -173,14 +173,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 8.038,
-      "current_price": 7.771999835968018,
+      "current_price": 7.840000152587891,
       "year_low": 5.77400016784668,
       "year_high": 8.37399959564209,
-      "distance_from_year_low_percent": 34.6,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": -0.266,
-      "difference_percent": -3.31,
+      "distance_from_year_low_percent": 35.78,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": -0.198,
+      "difference_percent": -2.46,
       "status": "ok"
     },
     {
@@ -189,14 +189,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 58.72,
-      "current_price": 54.36000061035156,
-      "year_low": 47.130001068115234,
+      "current_price": 55.369998931884766,
+      "year_low": 47.435001373291016,
       "year_high": 57.83000183105469,
-      "distance_from_year_low_percent": 15.34,
-      "quote_timestamp": "2026-12-17T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": -4.36,
-      "difference_percent": -7.43,
+      "distance_from_year_low_percent": 16.73,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": -3.35,
+      "difference_percent": -5.71,
       "status": "ok"
     },
     {
@@ -205,14 +205,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 33.2789,
-      "current_price": 44.01499938964844,
+      "current_price": 44.52000045776367,
       "year_low": 29.549999237060547,
       "year_high": 49.334999084472656,
-      "distance_from_year_low_percent": 48.95,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": 10.7361,
-      "difference_percent": 32.26,
+      "distance_from_year_low_percent": 50.66,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": 11.2411,
+      "difference_percent": 33.78,
       "status": "ok"
     },
     {
@@ -221,14 +221,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 11.9567,
-      "current_price": 10.251999855041504,
+      "current_price": 10.38599967956543,
       "year_low": 8.937999725341797,
       "year_high": 13.119999885559082,
-      "distance_from_year_low_percent": 14.7,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": -1.7047,
-      "difference_percent": -14.26,
+      "distance_from_year_low_percent": 16.2,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": -1.5707,
+      "difference_percent": -13.14,
       "status": "ok"
     },
     {
@@ -237,14 +237,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 4.736,
-      "current_price": 4.72599983215332,
+      "current_price": 4.715000152587891,
       "year_low": 3.750999927520752,
       "year_high": 4.9079999923706055,
-      "distance_from_year_low_percent": 25.99,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": -0.01,
-      "difference_percent": -0.21,
+      "distance_from_year_low_percent": 25.7,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": -0.021,
+      "difference_percent": -0.44,
       "status": "ok"
     },
     {
@@ -253,14 +253,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 10.326,
-      "current_price": 9.843000411987305,
-      "year_low": 8.583999633789062,
+      "current_price": 9.906000137329102,
+      "year_low": 8.598999977111816,
       "year_high": 10.3100004196167,
-      "distance_from_year_low_percent": 14.67,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": -0.483,
-      "difference_percent": -4.68,
+      "distance_from_year_low_percent": 15.2,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": -0.42,
+      "difference_percent": -4.07,
       "status": "ok"
     },
     {
@@ -269,14 +269,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 20.79,
-      "current_price": 20.299999237060547,
+      "current_price": 20.420000076293945,
       "year_low": 18.540000915527344,
       "year_high": 26.18000030517578,
-      "distance_from_year_low_percent": 9.49,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": -0.49,
-      "difference_percent": -2.36,
+      "distance_from_year_low_percent": 10.14,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": -0.37,
+      "difference_percent": -1.78,
       "status": "ok"
     },
     {
@@ -285,14 +285,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 26.45,
-      "current_price": 27.850000381469727,
+      "current_price": 27.799999237060547,
       "year_low": 24.200000762939453,
       "year_high": 29.5,
-      "distance_from_year_low_percent": 15.08,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": 1.4,
-      "difference_percent": 5.29,
+      "distance_from_year_low_percent": 14.88,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": 1.35,
+      "difference_percent": 5.1,
       "status": "ok"
     },
     {
@@ -301,14 +301,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 219.7857,
-      "current_price": 230.8000030517578,
+      "current_price": 233.9499969482422,
       "year_low": 215.5,
       "year_high": 312.29998779296875,
-      "distance_from_year_low_percent": 7.1,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": 11.0143,
-      "difference_percent": 5.01,
+      "distance_from_year_low_percent": 8.56,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": 14.1643,
+      "difference_percent": 6.44,
       "status": "ok"
     },
     {
@@ -317,14 +317,14 @@
       "currency": "EUR",
       "yahoo_currency": "EUR",
       "average_cost": 55.1583,
-      "current_price": 56.900001525878906,
+      "current_price": 58.04999923706055,
       "year_low": 48.599998474121094,
       "year_high": 86.69999694824219,
-      "distance_from_year_low_percent": 17.08,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": 1.7417,
-      "difference_percent": 3.16,
+      "distance_from_year_low_percent": 19.44,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": 2.8917,
+      "difference_percent": 5.24,
       "status": "ok"
     },
     {
@@ -333,14 +333,14 @@
       "currency": "JPY",
       "yahoo_currency": "JPY",
       "average_cost": 152.8,
-      "current_price": 176.1999969482422,
+      "current_price": 179.0,
       "year_low": 142.60000610351562,
       "year_high": 181.3000030517578,
-      "distance_from_year_low_percent": 23.56,
-      "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
-      "difference": 23.4,
-      "difference_percent": 15.31,
+      "distance_from_year_low_percent": 25.53,
+      "quote_timestamp": "2026-12-21T00:00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
+      "difference": 26.2,
+      "difference_percent": 17.15,
       "status": "ok"
     },
     {
@@ -354,7 +354,7 @@
       "year_high": 17.450000762939453,
       "distance_from_year_low_percent": 37.79,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": 0.65,
       "difference_percent": 8.44,
       "status": "ok"
@@ -370,7 +370,7 @@
       "year_high": 57.84000015258789,
       "distance_from_year_low_percent": 10.51,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -4.27,
       "difference_percent": -7.86,
       "status": "ok"
@@ -386,7 +386,7 @@
       "year_high": 100.55999755859375,
       "distance_from_year_low_percent": 38.81,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": 26.66,
       "difference_percent": 39.96,
       "status": "ok"
@@ -402,7 +402,7 @@
       "year_high": 17.520000457763672,
       "distance_from_year_low_percent": 58.88,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -0.4,
       "difference_percent": -2.42,
       "status": "ok"
@@ -418,7 +418,7 @@
       "year_high": 54.470001220703125,
       "distance_from_year_low_percent": 5.81,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -2.4,
       "difference_percent": -4.56,
       "status": "ok"
@@ -434,7 +434,7 @@
       "year_high": 12.1899995803833,
       "distance_from_year_low_percent": 5.87,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -2.2,
       "difference_percent": -21.7,
       "status": "ok"
@@ -450,7 +450,7 @@
       "year_high": 36.380001068115234,
       "distance_from_year_low_percent": 25.33,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": 2.53,
       "difference_percent": 7.99,
       "status": "ok"
@@ -466,7 +466,7 @@
       "year_high": 65.2300033569336,
       "distance_from_year_low_percent": 17.36,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": 1.89,
       "difference_percent": 3.4,
       "status": "ok"
@@ -482,7 +482,7 @@
       "year_high": 4.840000152587891,
       "distance_from_year_low_percent": 12.61,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -0.67,
       "difference_percent": -14.86,
       "status": "ok"
@@ -498,7 +498,7 @@
       "year_high": 243.3699951171875,
       "distance_from_year_low_percent": 19.42,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -17.61,
       "difference_percent": -11.09,
       "status": "ok"
@@ -514,7 +514,7 @@
       "year_high": 10.359999656677246,
       "distance_from_year_low_percent": 11.56,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -4.89,
       "difference_percent": -49.85,
       "status": "ok"
@@ -530,7 +530,7 @@
       "year_high": 66.13999938964844,
       "distance_from_year_low_percent": 27.04,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -2.3,
       "difference_percent": -5.82,
       "status": "ok"
@@ -546,7 +546,7 @@
       "year_high": 31.440000534057617,
       "distance_from_year_low_percent": 9.19,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": 1.15,
       "difference_percent": 4.67,
       "status": "ok"
@@ -562,7 +562,7 @@
       "year_high": 51.68000030517578,
       "distance_from_year_low_percent": 29.55,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": 10.56,
       "difference_percent": 26.7,
       "status": "ok"
@@ -578,7 +578,7 @@
       "year_high": 67.94000244140625,
       "distance_from_year_low_percent": 9.39,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -1.29,
       "difference_percent": -2.17,
       "status": "ok"
@@ -594,7 +594,7 @@
       "year_high": 30.485000610351562,
       "distance_from_year_low_percent": 4.7,
       "quote_timestamp": "2026-12-18T00:00:00",
-      "checked_at": "2026-12-20T12:57:53.086591+00:00",
+      "checked_at": "2026-12-21T13:11:24.562921+00:00",
       "difference": -3.94,
       "difference_percent": -14.37,
       "status": "ok"
@@ -604,7 +604,7 @@
     {
       "ticker": "WALMEX.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 49.22999954223633,
       "average_cost": 52.14,
       "currency": "MXN",
@@ -613,7 +613,7 @@
     {
       "ticker": "GFNORTEO.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 201.36000061035156,
       "average_cost": 229.13,
       "currency": "MXN",
@@ -622,7 +622,7 @@
     {
       "ticker": "BBAJIOO.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 53.70000076293945,
       "average_cost": 62.0,
       "currency": "MXN",
@@ -631,7 +631,7 @@
     {
       "ticker": "BIMBOA.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 75.9000015258789,
       "average_cost": 89.76,
       "currency": "MXN",
@@ -640,7 +640,7 @@
     {
       "ticker": "ARA.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 5.239999771118164,
       "average_cost": 6.52,
       "currency": "MXN",
@@ -649,7 +649,7 @@
     {
       "ticker": "BOLSAA.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 38.11000061035156,
       "average_cost": 38.2,
       "currency": "MXN",
@@ -658,7 +658,7 @@
     {
       "ticker": "FEMSAUBD.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 246.52000427246094,
       "average_cost": 282.44,
       "currency": "MXN",
@@ -667,7 +667,7 @@
     {
       "ticker": "DANHOS13.MX",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 28.3799991607666,
       "average_cost": 28.61,
       "currency": "MXN",
@@ -676,79 +676,79 @@
     {
       "ticker": "MBG",
       "type": "below_average_cost",
-      "date": "2026-12-20",
-      "price": 36.8650016784668,
+      "date": "2026-12-21",
+      "price": 37.70500183105469,
       "average_cost": 53.0,
       "currency": "EUR",
-      "difference_percent": -30.44
+      "difference_percent": -28.86
     },
     {
       "ticker": "MBG",
       "type": "near_52_week_low",
-      "date": "2026-12-20",
-      "price": 36.8650016784668,
+      "date": "2026-12-21",
+      "price": 37.70500183105469,
       "year_low": 35.915000915527344,
       "currency": "EUR",
-      "distance_percent": 2.65
+      "distance_percent": 4.98
     },
     {
       "ticker": "AGN",
       "type": "below_average_cost",
-      "date": "2026-12-20",
-      "price": 7.771999835968018,
+      "date": "2026-12-21",
+      "price": 7.840000152587891,
       "average_cost": 8.038,
       "currency": "EUR",
-      "difference_percent": -3.31
+      "difference_percent": -2.46
     },
     {
       "ticker": "TDIV",
       "type": "below_average_cost",
-      "date": "2026-12-20",
-      "price": 54.36000061035156,
+      "date": "2026-12-21",
+      "price": 55.369998931884766,
       "average_cost": 58.72,
       "currency": "EUR",
-      "difference_percent": -7.43
+      "difference_percent": -5.71
     },
     {
       "ticker": "SAN",
       "type": "below_average_cost",
-      "date": "2026-12-20",
-      "price": 10.251999855041504,
+      "date": "2026-12-21",
+      "price": 10.38599967956543,
       "average_cost": 11.9567,
       "currency": "EUR",
-      "difference_percent": -14.26
+      "difference_percent": -13.14
     },
     {
       "ticker": "KPN",
       "type": "below_average_cost",
-      "date": "2026-12-20",
-      "price": 4.72599983215332,
+      "date": "2026-12-21",
+      "price": 4.715000152587891,
       "average_cost": 4.736,
       "currency": "EUR",
-      "difference_percent": -0.21
+      "difference_percent": -0.44
     },
     {
       "ticker": "ENEL",
       "type": "below_average_cost",
-      "date": "2026-12-20",
-      "price": 9.843000411987305,
+      "date": "2026-12-21",
+      "price": 9.906000137329102,
       "average_cost": 10.326,
       "currency": "EUR",
-      "difference_percent": -4.68
+      "difference_percent": -4.07
     },
     {
       "ticker": "WDP",
       "type": "below_average_cost",
-      "date": "2026-12-20",
-      "price": 20.299999237060547,
+      "date": "2026-12-21",
+      "price": 20.420000076293945,
       "average_cost": 20.79,
       "currency": "EUR",
-      "difference_percent": -2.36
+      "difference_percent": -1.78
     },
     {
       "ticker": "QQQI",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 50.06999969482422,
       "average_cost": 54.34,
       "currency": "USD",
@@ -757,7 +757,7 @@
     {
       "ticker": "PK",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 16.110000610351562,
       "average_cost": 16.51,
       "currency": "USD",
@@ -766,7 +766,7 @@
     {
       "ticker": "SPYI",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 50.27000045776367,
       "average_cost": 52.67,
       "currency": "USD",
@@ -775,7 +775,7 @@
     {
       "ticker": "AGNC",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 7.940000057220459,
       "average_cost": 10.14,
       "currency": "USD",
@@ -784,7 +784,7 @@
     {
       "ticker": "TELFY",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 3.8399999141693115,
       "average_cost": 4.51,
       "currency": "USD",
@@ -793,7 +793,7 @@
     {
       "ticker": "NVDA",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 141.22000122070312,
       "average_cost": 158.83,
       "currency": "USD",
@@ -802,7 +802,7 @@
     {
       "ticker": "ADAM",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 4.920000076293945,
       "average_cost": 9.81,
       "currency": "USD",
@@ -811,7 +811,7 @@
     {
       "ticker": "ROL",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 37.209999084472656,
       "average_cost": 39.51,
       "currency": "USD",
@@ -820,7 +820,7 @@
     {
       "ticker": "O",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 58.13999938964844,
       "average_cost": 59.43,
       "currency": "USD",
@@ -829,7 +829,7 @@
     {
       "ticker": "VICI",
       "type": "below_average_cost",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 23.479999542236328,
       "average_cost": 27.42,
       "currency": "USD",
@@ -838,7 +838,7 @@
     {
       "ticker": "VICI",
       "type": "near_52_week_low",
-      "date": "2026-12-20",
+      "date": "2026-12-21",
       "price": 23.479999542236328,
       "year_low": 22.424999237060547,
       "currency": "USD",
